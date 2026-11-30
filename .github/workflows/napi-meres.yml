@@ -5,8 +5,9 @@ on:
     # A napi mérést 05:00-kor (budapesti idő) egy Claude ütemezett feladat indítja (workflow_dispatch, forras=claude),
     # mert a GitHub saját időzítője az új repóknál órákat késik vagy kimarad (2026. 11.).
     # Az alábbi két GitHub-időpont csak tartalék: akkor mér, ha aznap még nincs mérés.
-    - cron: "17 4 * * *"
-    - cron: "47 6 * * *"
+    # UTC-ben: télen 06:00 és 07:00, nyáron 07:00 és 08:00 budapesti idő.
+    - cron: "0 5 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       forras:

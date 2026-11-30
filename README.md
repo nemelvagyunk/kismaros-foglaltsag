@@ -9,8 +9,8 @@ ahol engedik, van, ahol nem).
 A `Napi foglaltságmérés` workflow-t minden nap 05:00-kor (budapesti idő) egy Claude
 ütemezett feladat indítja (`workflow_dispatch`, `forras=claude`), mert a GitHub saját
 időzítője az új repóknál órákat késik vagy kimarad (2026. november). A workflow-ban
-maradt két GitHub-időpont (04:17 és 06:47 UTC) csak tartalék: akkor mér, ha aznap még
-nincs mérés. Kézzel is indítható: Actions → Napi foglaltságmérés → Run workflow.
+maradt két GitHub-időpont (05:00 és 06:00 UTC, azaz télen 06:00 és 07:00, nyáron 07:00 és
+08:00 budapesti idő) csak tartalék: akkor mér, ha aznap még nincs mérés. Kézzel is indítható: Actions → Napi foglaltságmérés → Run workflow.
 Minden indítás egy sort ír az `adatok/inditasok.csv`-be (nap, ki indította, indulás UTC,
 mit csinált). Minden bekötött szállásnál lekéri a foglalási naptárat, és egy napi
 pillanatképet ment:
