@@ -6,10 +6,10 @@ ahol engedik, van, ahol nem).
 
 ## Mit csinál
 
-A `Napi foglaltságmérés` workflow-t minden nap 04:17-kor (budapesti idő) egy Claude
+A `Napi foglaltságmérés` workflow-t minden nap 05:00-kor (budapesti idő) egy Claude
 ütemezett feladat indítja (`workflow_dispatch`, `forras=claude`), mert a GitHub saját
 időzítője az új repóknál órákat késik vagy kimarad (2026. november). A workflow-ban
-maradt két GitHub-időpont (03:17 és 06:47 UTC) csak tartalék: akkor mér, ha aznap még
+maradt két GitHub-időpont (04:17 és 06:47 UTC) csak tartalék: akkor mér, ha aznap még
 nincs mérés. Kézzel is indítható: Actions → Napi foglaltságmérés → Run workflow.
 Minden indítás egy sort ír az `adatok/inditasok.csv`-be (nap, ki indította, indulás UTC,
 mit csinált). Minden bekötött szállásnál lekéri a foglalási naptárat, és egy napi
@@ -67,10 +67,13 @@ foglalás).
 Kihagyva a mérésből (Attila döntései, 2026. 11. 26.):
 - Redibo erdei vendégház: a GitHub szerveréről 403-mal tilt.
 - Maroska (3 ház): a közös naptárból nem derül ki, melyik ház foglalt, így a foglaltsága
-  nem összevethető. Az első napi mérésben (2026-11-26.csv) még benne van.
+  nem összevethető.
 - A Ház és A Hely: kézzel vezetett XML-naptár, 2026 szeptembere óta alig van benne
   bejegyzés, 2027-re egy sem – nyilvánvalóan nem vezetik, a foglaltságuk nem mérhető.
-  Az első napi mérésben még benne vannak.
 
-A Mesebeli 2 háza 2026. 11. 27-től két külön bejegyzés (16, 17); az első napi mérésben
-még összevonva szerepelnek 16-os azonosítóval (`nyers`: ház1 / ház2).
+A Mesebeli 2 háza két külön bejegyzés (16, 17).
+
+## Adatsor
+
+Az adatsor 2026. 12. 01-jén indul. A novemberi próbamérések (11. 26–30.) Attila kérésére
+törölve lettek; a git-előzményben visszakereshetők.
