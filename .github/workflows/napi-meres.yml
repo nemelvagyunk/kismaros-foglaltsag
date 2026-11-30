@@ -48,6 +48,11 @@ jobs:
         if: steps.kell.outputs.meres == 'igen'
         with:
           python-version: "3.12"
+      - name: Böngésző a RESnWEB-szállásokhoz (Playwright + Chromium)
+        if: steps.kell.outputs.meres == 'igen'
+        run: |
+          pip install --quiet playwright==1.65.2
+          python -m playwright install --with-deps chromium
       - name: Mérés (60 nap előre)
         if: steps.kell.outputs.meres == 'igen'
         run: python futtat.py --napok 60
