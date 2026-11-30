@@ -29,10 +29,11 @@ A napi pillanatképekből később kiszámolható a kihasználtság, és az is, 
 
 - `szallasok.csv` – a szállások, foglalómotorjuk és paraméterük
   (`nem_merheto` = csak űrlapos foglalás, nincs naptár)
-- `futtat.py` – a mérés (csak Python standard könyvtár, nincs függőség);
+- `futtat.py` – a mérés (Python standard könyvtár; a RESnWEB-szállásokhoz Playwright + Chromium);
   kapcsolók: `--napok 60`, `--csak 1,2,3`, `--kimenet mappa`
 - `meres/` – foglalómotoronkénti adapterek
-  - `resnweb.py` – RESnWEB / nethotelbooking.net (get_events)
+  - `resnweb.py` – RESnWEB / nethotelbooking.net (get_events); ha az oldal AWS WAF ellenőrzést kér,
+    Chromium böngészővel (Playwright) tölti be
   - `wpbc.py` – WP Booking Calendar (új: WPBC_AJX_CALENDAR_LOAD; régi: inline tömbök)
   - `wpbs.py` – WP Booking System (wpbs_refresh_calendar, jelmagyarázat alapján)
   - `appartman.py` – foglalas.appartman.hu (rooms + reservations)
@@ -50,6 +51,10 @@ foglalás).
 
 ## Korlátok
 
+- RESnWEB (8 szállás): a nethotelbooking.net 2026. 11. 26. este óta AWS WAF ellenőrzést
+  (challenge) tesz az oldal elé, a sima HTTP-kérés HTTP 202-t és üres oldalt kap. Ezért ezeket
+  egy Chromium böngésző tölti be a GitHub szerverén (szállásonként egy oldal + havonta egy
+  naptárkérés). Ha az ellenőrzés szigorodik (pl. CAPTCHA), ezek a szállások hibára futnak.
 - A foglalt nap nem mindig valódi foglalás: lehet a tulajdonos zárolása is. A napi
   adatokból ez részben kiszűrhető (ha egy éj röviddel előtte telik be, az foglalás).
 - Vadlesen: a lista foglalásonként az érkezéstől a távozás napjáig sorolja a napokat
