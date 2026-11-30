@@ -1,33 +1,24 @@
-name: RESnWEB diagnosztika (ideiglenes)
+name: RESnWEB próbamérés (ideiglenes)
 
 on:
   push:
     branches: [javitas/resnweb]
-    paths: [.github/workflows/resnweb-diag.yml]
 
 jobs:
-  diag:
+  proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
-      - name: Válaszfejlécek és törzs, többféle kéréssel
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Böngésző a RESnWEB-szállásokhoz (Playwright + Chromium)
         run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-          ACC='text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-          proba () {
-            echo "=================== $1"
-            shift
-            curl -sS -o body.bin -D hdr.txt -w 'HTTP %{http_code}  %{size_download} bajt  %{time_total}s  ip=%{remote_ip}\n' "$@" || true
-            cat hdr.txt
-            echo "--- törzs eleje:"
-            head -c 600 body.bin; echo
-            sleep 4
-          }
-          echo "Runner IP: $(curl -s https://api.ipify.org)"
-          proba "1) mint a mérés (Chrome UA, nincs Accept)" -A "$UA" -H 'Accept-Language: hu-HU,hu;q=0.9' https://nethotelbooking.net/hotels/berckabin/
-          proba "2) böngésző Accept fejléccel" -A "$UA" -H "Accept: $ACC" -H 'Accept-Language: hu-HU,hu;q=0.9' https://nethotelbooking.net/hotels/berckabin/
-          proba "3) alap curl UA" https://nethotelbooking.net/hotels/woodlandlodge/
-          proba "4) beágyazó szkript (berckabin.hu-n használt)" -A "$UA" -H 'Referer: https://berckabin.hu/' 'https://nethotelbooking.net/embed.RESnWEB.js?id=V4KCU'
-          proba "5) static aldomain" -A "$UA" https://static.nethotelbooking.net/Static/css/index.css
-          proba "6) főoldal" -A "$UA" -H "Accept: $ACC" https://nethotelbooking.net/
-          proba "7) a szállás saját oldala" -A "$UA" -H "Accept: $ACC" https://berckabin.hu/foglalas/
+          pip install --quiet playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: Teljes próbamérés (nem ment a repóba)
+        run: python futtat.py --napok 60 --kimenet /tmp/proba
+      - name: Napló
+        if: always()
+        run: cat /tmp/proba/naplo/*.json
