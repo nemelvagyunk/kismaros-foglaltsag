@@ -27,8 +27,7 @@ A napi pillanatképekből később kiszámolható a kihasználtság, és az is, 
 
 ## Felépítés
 
-- `szallasok.csv` – a szállások, foglalómotorjuk és paraméterük
-  (`nem_merheto` = csak űrlapos foglalás, nincs naptár)
+- `szallasok.csv` – a mért szállások, foglalómotorjuk és paraméterük
 - `futtat.py` – a mérés (Python standard könyvtár; a RESnWEB-szállásokhoz Playwright + Chromium);
   kapcsolók: `--napok 60`, `--csak 1,2,3`, `--kimenet mappa`
 - `meres/` – foglalómotoronkénti adapterek
@@ -46,8 +45,7 @@ A napi pillanatképekből később kiszámolható a kihasználtság, és az is, 
 
 ## Lefedettség
 
-34 bejegyzés, a konkurencia-tábla 42 sorából 34-et fed le. Nem mérhető: Csuszka és Maja (csak űrlapos
-foglalás).
+34 bejegyzés, a konkurencia-tábla 42 sorából 34-et fed le.
 
 ## Korlátok
 
@@ -64,12 +62,15 @@ foglalás).
 - Lombkabin (CozyStay): a naptár szinte minden napot tiltottnak mutat; ezt az élő
   oldallal ellenőriztük (2026. 11. 26.), egyezik.
 
-Kihagyva a mérésből (Attila döntései, 2026. 11. 26.):
+Kihagyva a mérésből (Attila döntései, 2026. 11. 26. és 12. 01.):
 - Redibo erdei vendégház: a GitHub szerveréről 403-mal tilt.
 - Maroska (3 ház): a közös naptárból nem derül ki, melyik ház foglalt, így a foglaltsága
   nem összevethető.
 - A Ház és A Hely: kézzel vezetett XML-naptár, 2026 szeptembere óta alig van benne
   bejegyzés, 2027-re egy sem – nyilvánvalóan nem vezetik, a foglaltságuk nem mérhető.
+- Csuszka Vendégház és Maja Erdei Pihenőház: csak foglalási űrlap van, naptár nincs, így
+  nincs mit leolvasni. 2026. 12. 01-ig „nincs bekötve” jelöléssel szerepeltek a naplóban,
+  utána Attila kérésére kikerültek a `szallasok.csv`-ből.
 
 A Mesebeli 2 háza két külön bejegyzés (16, 17).
 
