@@ -8,7 +8,12 @@ engedik, van, ahol nem),
 ahol az "ej" az az éjszaka, amely azon a napon kezdődik.
 A futás összesítője: adatok/naplo/ÉÉÉÉ-HH-NN.json és (GitHubon) a job summary.
 
-Használat:  python futtat.py [--napok 60] [--csak 1,6,8]
+Használat:  python futtat.py [--napok 60] [--csak 1,6,8] [--motor resnweb] [--kihagy-motor resnweb]
+                              [--utotag _resnweb]
+A RESnWEB-szállásokat (nethotelbooking.net) 2026. 12. 07. óta Attila gépe méri (pc_meres.py),
+mert a foglalómotor robotszűrője a szerverközpontokból jövő lekéréseket nem engedi át; a
+GitHubon futó mérés ezért --kihagy-motor resnweb kapcsolóval fut, a gépről futó pedig
+--motor resnweb --utotag _resnweb kapcsolókkal (külön fájlba: adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv).
 """
 import argparse
 import csv
@@ -43,11 +48,16 @@ def main():
     ap.add_argument("--napok", type=int, default=60)
     ap.add_argument("--csak", default="", help="vesszővel elválasztott szállás-id-k")
     ap.add_argument("--kimenet", default="adatok")
+    ap.add_argument("--motor", default="", help="csak ezek a foglalómotorok (vesszővel)")
+    ap.add_argument("--kihagy-motor", default="", help="ezeket a foglalómotorokat kihagyja (vesszővel)")
+    ap.add_argument("--utotag", default="", help="a kimeneti fájlnév utótagja, pl. _resnweb")
     args = ap.parse_args()
 
     ma = dt.datetime.now(ZoneInfo("Europe/Budapest")).date()
     kezdo = ma + dt.timedelta(days=1)
     csak = {x.strip() for x in args.csak.split(",") if x.strip()}
+    csak_motor = {x.strip() for x in args.motor.split(",") if x.strip()}
+    kihagy_motor = {x.strip() for x in args.kihagy_motor.split(",") if x.strip()}
     sorok = list(csv.DictReader(open("szallasok.csv", encoding="utf-8"), delimiter=";"))
 
     os.makedirs(os.path.join(args.kimenet, "napi"), exist_ok=True)
@@ -58,6 +68,8 @@ def main():
         if csak and sor["id"] not in csak:
             continue
         motor = sor["motor"]
+        if (csak_motor and motor not in csak_motor) or motor in kihagy_motor:
+            continue
         if motor not in ADAPTEREK:
             naplo.append({"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "nincs bekötve"})
             continue
@@ -79,13 +91,13 @@ def main():
             traceback.print_exc(limit=1)
         time.sleep(1)
 
-    fajl = os.path.join(args.kimenet, "napi", f"{ma.isoformat()}.csv")
+    fajl = os.path.join(args.kimenet, "napi", f"{ma.isoformat()}{args.utotag}.csv")
     with open(fajl, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["meres_nap", "szallas_id", "szallas", "ej", "allapot", "nyers"])
         w.writerows(kimenet)
     json.dump({"meres_nap": ma.isoformat(), "elso_ej": kezdo.isoformat(), "napok": args.napok, "szallasok": naplo},
-              open(os.path.join(args.kimenet, "naplo", f"{ma.isoformat()}.json"), "w", encoding="utf-8"),
+              open(os.path.join(args.kimenet, "naplo", f"{ma.isoformat()}{args.utotag}.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
     ok = [n for n in naplo if n["eredmeny"] == "ok"]

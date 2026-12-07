@@ -25,6 +25,17 @@ pillanatképet ment:
 A napi pillanatképekből később kiszámolható a kihasználtság, és az is, hogy egy-egy
 éjszaka hány nappal előre telt be.
 
+## A RESnWEB-szállások mérése Attila gépéről (2026. 12. 07. óta)
+
+A nethotelbooking.net (RESnWEB) robotszűrője a szerverközpontokból jövő lekéréseket nem engedi
+át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezért ezt a 8 szállást (Bérc, 3SIDE,
+LombTerasz, Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland) Attila gépe méri:
+`pc_meres.py`, a Windows Feladatütemező indítja naponta 05:10-kor („Kismaros RESnWEB mérés”;
+ha a gép ki van kapcsolva, bekapcsolás után fut). Kimenete külön fájlba kerül:
+`adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv` és `adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json`, az indítások
+naplója `adatok/inditasok_pc.csv`. A GitHubon futó mérés ezeket kihagyja
+(`--kihagy-motor resnweb`). Egy nap teljes adata = `ÉÉÉÉ-HH-NN.csv` + `ÉÉÉÉ-HH-NN_resnweb.csv`.
+
 ## Felépítés
 
 - `szallasok.csv` – a mért szállások, foglalómotorjuk és paraméterük

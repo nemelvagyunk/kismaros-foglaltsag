@@ -49,14 +49,11 @@ jobs:
         if: steps.kell.outputs.meres == 'igen'
         with:
           python-version: "3.12"
-      - name: Böngésző a RESnWEB-szállásokhoz (Playwright + Chromium)
-        if: steps.kell.outputs.meres == 'igen'
-        run: |
-          pip install --quiet playwright==1.65.2
-          python -m playwright install --with-deps chromium
       - name: Mérés (60 nap előre)
         if: steps.kell.outputs.meres == 'igen'
-        run: python futtat.py --napok 60
+        # A RESnWEB-szállásokat (nethotelbooking.net) Attila gépe méri (pc_meres.py): a foglalómotor
+        # robotszűrője a GitHub gépeiről jövő lekéréseket nem engedi át.
+        run: python futtat.py --napok 60 --kihagy-motor resnweb
       - name: Adatok mentése a repóba
         if: always()
         run: |

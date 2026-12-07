@@ -1,0 +1,78 @@
+"""A RESnWEB-szállások (nethotelbooking.net) napi mérése Attila gépéről.
+
+A foglalómotor robotszűrője a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem
+engedi át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezért ezt a 8 szállást (Bérc, 3SIDE,
+LombTerasz, Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland) innen mérjük, a többit a GitHub.
+
+A Windows Feladatütemező indítja naponta 05:10-kor („Kismaros RESnWEB mérés”); ha a gép akkor
+ki van kapcsolva, bekapcsolás után fut le. Lépések:
+  git pull → ha ma még nincs RESnWEB-mérés: python futtat.py --motor resnweb --utotag _resnweb
+  → adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv, adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json
+  → egy sor az adatok/inditasok_pc.csv-ben → commit + push a GitHubra.
+Részletes napló a gépen: pc_meres.log (nincs a repóban).
+Kézi futtatás: python pc_meres.py
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import subprocess
+import sys
+from zoneinfo import ZoneInfo
+
+HELY = pathlib.Path(__file__).resolve().parent
+NAPLO = HELY / "pc_meres.log"
+ABLAK_NELKUL = 0x08000000 if os.name == "nt" else 0  # ne villanjon fel konzolablak
+
+
+def log(szoveg):
+    with open(NAPLO, "a", encoding="utf-8") as f:
+        f.write(f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} {szoveg}\n")
+
+
+def fut(*parancs, ellenoriz=True):
+    r = subprocess.run(parancs, cwd=HELY, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", creationflags=ABLAK_NELKUL)
+    log(f"$ {' '.join(map(str, parancs))} -> {r.returncode}\n{(r.stdout or '')[-3000:]}{(r.stderr or '')[-1500:]}")
+    if ellenoriz and r.returncode:
+        raise RuntimeError(f"{parancs[0]} {parancs[1]} hibával állt le ({r.returncode})")
+    return r
+
+
+def main():
+    nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
+    naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_resnweb.json"
+    log(f"--- indulás ({nap})")
+    fut("git", "pull", "--rebase", "--quiet")
+    if naplo_fajl.exists():
+        log("a mai RESnWEB-mérés már megvan, kihagyva")
+        return
+    meres = fut(sys.executable, "futtat.py", "--napok", "60", "--motor", "resnweb", "--utotag", "_resnweb",
+                ellenoriz=False)
+    ok = hiba = 0
+    if naplo_fajl.exists():
+        sz = json.loads(naplo_fajl.read_text(encoding="utf-8"))["szallasok"]
+        ok = sum(1 for s in sz if s["eredmeny"] == "ok")
+        hiba = sum(1 for s in sz if s["eredmeny"] == "hiba")
+    inditasok = HELY / "adatok" / "inditasok_pc.csv"
+    uj = not inditasok.exists()
+    with open(inditasok, "a", encoding="utf-8", newline="") as f:
+        if uj:
+            f.write("nap;tipus;inditas_helyi;teendo\n")
+        f.write(f"{nap};pc;{dt.datetime.now():%H:%M};mérés ({ok} rendben, {hiba} hiba, kilépési kód {meres.returncode})\n")
+    fut("git", "add", "adatok")
+    fut("git", "commit", "--quiet", "-m", f"Napi mérés {nap} – RESnWEB a gépről ({ok}/{ok + hiba} rendben)")
+    for _ in range(2):
+        fut("git", "pull", "--rebase", "--quiet")
+        if fut("git", "push", "--quiet", ellenoriz=False).returncode == 0:
+            log(f"kész: {ok} rendben, {hiba} hiba, feltöltve")
+            return
+    raise RuntimeError("a feltöltés (git push) nem sikerült")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        log(f"HIBA: {type(e).__name__}: {e}")
+        sys.exit(1)
