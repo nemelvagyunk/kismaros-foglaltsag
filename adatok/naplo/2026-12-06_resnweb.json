@@ -1,0 +1,105 @@
+{
+ "meres_nap": "2026-12-06",
+ "elso_ej": "2026-12-07",
+ "napok": 60,
+ "potolt": true,
+ "megjegyzes": "Nem mért adat. A RESnWEB-mérés ezen a napon hibás volt (a robotszűrő nem engedte át), Attila kérésére pótolva: az éjek állapota a 2026-12-04-i mérésből, a 12-04-i ablakon túli éj(ek) a 2026-12-07-i mérésből. A nyers oszlop 'potolt:<forrás nap>' jelölést kap.",
+ "szallasok": [
+  {
+   "id": "1",
+   "szallas": "Bérc Kabin",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 49,
+   "szabad": 11,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "6",
+   "szallas": "3SIDE Dunakanyar",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 16,
+   "szabad": 44,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "9",
+   "szallas": "LombTerasz",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 38,
+   "szabad": 22,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "19",
+   "szallas": "Moodhouse 2623",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 14,
+   "szabad": 46,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "24",
+   "szallas": "Forest Chill",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 19,
+   "szabad": 41,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "26",
+   "szallas": "Vörösbegy Vendégház",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 16,
+   "szabad": 44,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 17,
+   "szabad": 43,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "napok": 60,
+   "foglalt": 33,
+   "szabad": 27,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0
+  }
+ ]
+}

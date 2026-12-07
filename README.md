@@ -35,6 +35,9 @@ ha a gép ki van kapcsolva, bekapcsolás után fut). Kimenete külön fájlba ke
 `adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv` és `adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json`, az indítások
 naplója `adatok/inditasok_pc.csv`. A GitHubon futó mérés ezeket kihagyja
 (`--kihagy-motor resnweb`). Egy nap teljes adata = `ÉÉÉÉ-HH-NN.csv` + `ÉÉÉÉ-HH-NN_resnweb.csv`.
+A 2026-12-05 és 12-06 `_resnweb` fájljai NEM mért adatok: a mérés akkor hibás volt, és
+Attila kérésére a 12-04-i mérés értékeivel pótoltuk (a 12-04-i ablakon túli 1–2 éj a 12-07-iből).
+Felismerhetők: a naplóban `"potolt": true` és `"eredmeny": "potolt"`, a CSV `nyers` oszlopában `potolt:<nap>`.
 
 ## Felépítés
 
