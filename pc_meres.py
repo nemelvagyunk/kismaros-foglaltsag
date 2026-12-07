@@ -60,7 +60,9 @@ def main():
         if uj:
             f.write("nap;tipus;inditas_helyi;teendo\n")
         f.write(f"{nap};pc;{dt.datetime.now():%H:%M};mérés ({ok} rendben, {hiba} hiba, kilépési kód {meres.returncode})\n")
-    fut("git", "add", "adatok")
+    # csak a saját fájljainkat töltjük fel (a gépen lehetnek régi, a repóból már törölt adatfájlok)
+    fajlok = [f"adatok/napi/{nap}_resnweb.csv", f"adatok/naplo/{nap}_resnweb.json", "adatok/inditasok_pc.csv"]
+    fut("git", "add", "--", *[f for f in fajlok if (HELY / f).exists()])
     fut("git", "commit", "--quiet", "-m", f"Napi mérés {nap} – RESnWEB a gépről ({ok}/{ok + hiba} rendben)")
     for _ in range(2):
         fut("git", "pull", "--rebase", "--quiet")
