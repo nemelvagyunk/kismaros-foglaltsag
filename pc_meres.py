@@ -4,8 +4,8 @@ A foglalómotor robotszűrője a szerverközpontokból (pl. a GitHub gépeiről)
 engedi át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezért ezt a 8 szállást (Bérc, 3SIDE,
 LombTerasz, Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland) innen mérjük, a többit a GitHub.
 
-A Windows Feladatütemező indítja naponta 05:10-kor („Kismaros RESnWEB mérés”); ha a gép akkor
-ki van kapcsolva, bekapcsolás után fut le. Lépések:
+A Windows Feladatütemező indítja naponta 04:55-kor („Kismaros RESnWEB meres”), és ehhez a gépet
+alvó módból fel is ébreszti; ha a gép teljesen ki van kapcsolva, bekapcsolás után fut le. Lépések:
   git pull → ha ma még nincs RESnWEB-mérés: python futtat.py --motor resnweb --utotag _resnweb
   → adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv, adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json
   → egy sor az adatok/inditasok_pc.csv-ben → commit + push a GitHubra.
@@ -18,6 +18,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import time
 from zoneinfo import ZoneInfo
 
 HELY = pathlib.Path(__file__).resolve().parent
@@ -43,7 +44,13 @@ def main():
     nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
     naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_resnweb.json"
     log(f"--- indulás ({nap})")
-    fut("git", "pull", "--rebase", "--quiet")
+    # alvásból ébredés után a hálózat néha csak fél perc múlva áll fel
+    for kiserlet in range(6):
+        if fut("git", "pull", "--rebase", "--quiet", ellenoriz=False).returncode == 0:
+            break
+        time.sleep(20)
+    else:
+        raise RuntimeError("a git pull 2 percig sem sikerült (nincs hálózat?)")
     if naplo_fajl.exists():
         log("a mai RESnWEB-mérés már megvan, kihagyva")
         return
