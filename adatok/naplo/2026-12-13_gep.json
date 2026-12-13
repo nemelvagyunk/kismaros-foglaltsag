@@ -1,0 +1,63 @@
+{
+ "meres_nap": "2026-12-13",
+ "elso_ej": "2026-12-14",
+ "napok": 60,
+ "szallasok": [
+  {
+   "id": "5",
+   "szallas": "Aligvárlak Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 9,
+   "foglalt": 29,
+   "szabad": 31,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 2.3
+  },
+  {
+   "id": "27",
+   "szallas": "Lombkabin",
+   "motor": "cozystay",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 8,
+   "foglalt": 37,
+   "szabad": 2,
+   "zarva": 21,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 1.4
+  },
+  {
+   "id": "37",
+   "szallas": "DÉZSAVŰ",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 8,
+   "foglalt": 14,
+   "szabad": 45,
+   "zarva": 1,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 5.3
+  },
+  {
+   "id": "39",
+   "szallas": "Tölgyudvar Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 48,
+   "szabad": 12,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 2.6
+  }
+ ]
+}
