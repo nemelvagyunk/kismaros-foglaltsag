@@ -51,9 +51,9 @@ jobs:
           python-version: "3.12"
       - name: Mérés (60 nap előre)
         if: steps.kell.outputs.meres == 'igen'
-        # A RESnWEB-szállásokat (nethotelbooking.net) Attila gépe méri (pc_meres.py): a foglalómotor
-        # robotszűrője a GitHub gépeiről jövő lekéréseket nem engedi át.
-        run: python futtat.py --napok 60 --kihagy-motor resnweb
+        # Néhány szállást Attila gépe méri (pc_meres.py, szallasok.csv: hol=gep), mert az oldaluk
+        # a GitHub gépeiről jövő lekéréseket nem engedi át (RESnWEB-robotszűrő, Rackhost 403).
+        run: python futtat.py --napok 60 --hol github
       - name: Adatok mentése a repóba
         if: always()
         run: |

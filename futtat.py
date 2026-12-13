@@ -8,12 +8,13 @@ engedik, van, ahol nem),
 ahol az "ej" az az éjszaka, amely azon a napon kezdődik.
 A futás összesítője: adatok/naplo/ÉÉÉÉ-HH-NN.json és (GitHubon) a job summary.
 
-Használat:  python futtat.py [--napok 60] [--csak 1,6,8] [--motor resnweb] [--kihagy-motor resnweb]
-                              [--utotag _resnweb]
-A RESnWEB-szállásokat (nethotelbooking.net) 2026. 12. 07. óta Attila gépe méri (pc_meres.py),
-mert a foglalómotor robotszűrője a szerverközpontokból jövő lekéréseket nem engedi át; a
-GitHubon futó mérés ezért --kihagy-motor resnweb kapcsolóval fut, a gépről futó pedig
---motor resnweb --utotag _resnweb kapcsolókkal (külön fájlba: adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv).
+Használat:  python futtat.py [--napok 60] [--csak 1,6,8] [--hol github|gep] [--utotag _gep]
+                              [--motor resnweb] [--kihagy-motor resnweb]
+Néhány szállás oldala a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem
+engedi át, otthoni kapcsolatról viszont rendesen kiszolgál: ezeket Attila gépe méri
+(pc_meres.py). Hogy melyiket ki méri, a szallasok.csv 'hol' oszlopa mondja meg (github / gep).
+A GitHub --hol github, a gép --hol gep --utotag _gep kapcsolókkal fut (külön fájlba:
+adatok/napi/ÉÉÉÉ-HH-NN_gep.csv; 2026-12-13 előtt ennek neve ÉÉÉÉ-HH-NN_resnweb.csv volt).
 """
 import argparse
 import csv
@@ -50,7 +51,8 @@ def main():
     ap.add_argument("--kimenet", default="adatok")
     ap.add_argument("--motor", default="", help="csak ezek a foglalómotorok (vesszővel)")
     ap.add_argument("--kihagy-motor", default="", help="ezeket a foglalómotorokat kihagyja (vesszővel)")
-    ap.add_argument("--utotag", default="", help="a kimeneti fájlnév utótagja, pl. _resnweb")
+    ap.add_argument("--utotag", default="", help="a kimeneti fájlnév utótagja, pl. _gep")
+    ap.add_argument("--hol", default="", help="csak a szallasok.csv 'hol' oszlopa szerinti szállások (github / gep)")
     args = ap.parse_args()
 
     ma = dt.datetime.now(ZoneInfo("Europe/Budapest")).date()
@@ -69,6 +71,8 @@ def main():
             continue
         motor = sor["motor"]
         if (csak_motor and motor not in csak_motor) or motor in kihagy_motor:
+            continue
+        if args.hol and (sor.get("hol") or "github") != args.hol:
             continue
         if motor not in ADAPTEREK:
             naplo.append({"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "nincs bekötve"})

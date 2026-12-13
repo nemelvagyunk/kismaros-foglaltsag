@@ -25,19 +25,27 @@ pillanatképet ment:
 A napi pillanatképekből később kiszámolható a kihasználtság, és az is, hogy egy-egy
 éjszaka hány nappal előre telt be.
 
-## A RESnWEB-szállások mérése Attila gépéről (2026. 12. 07. óta)
+## A gépről mért szállások (2026. 12. 07. óta)
 
-A nethotelbooking.net (RESnWEB) robotszűrője a szerverközpontokból jövő lekéréseket nem engedi
-át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezért ezt a 8 szállást (Bérc, 3SIDE,
-LombTerasz, Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland) Attila gépe méri:
-`pc_meres.py`, a Windows Feladatütemező indítja naponta 04:55-kor („Kismaros RESnWEB meres”), a gépet
-alvó módból fel is ébresztve; ha a gép teljesen ki van kapcsolva, bekapcsolás után fut. Kimenete külön fájlba kerül:
-`adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv` és `adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json`, az indítások
-naplója `adatok/inditasok_pc.csv`. A GitHubon futó mérés ezeket kihagyja
-(`--kihagy-motor resnweb`). Egy nap teljes adata = `ÉÉÉÉ-HH-NN.csv` + `ÉÉÉÉ-HH-NN_resnweb.csv`.
+Néhány szállás oldala a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem engedi
+át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezeket Attila gépe méri; hogy melyiket ki
+méri, a `szallasok.csv` `hol` oszlopa mondja meg (`github` / `gep`):
+- 8 RESnWEB-szállás (nethotelbooking.net robotszűrője, 12-07 óta): Bérc, 3SIDE, LombTerasz,
+  Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland;
+- 3 Rackhost-tárhelyű oldal (HTTP 403 a GitHubról, 12-13 óta): Aligvárlak, Lombkabin, Tölgyudvar.
+
+`pc_meres.py`-t a Windows Feladatütemező indítja naponta 04:55-kor („Kismaros RESnWEB meres”), a
+gépet alvó módból felébresztve; ha a gép teljesen ki van kapcsolva, bekapcsolás után fut.
+Kimenet: `adatok/napi/ÉÉÉÉ-HH-NN_gep.csv` és `adatok/naplo/ÉÉÉÉ-HH-NN_gep.json` (12-13 előtt
+`…_resnweb.csv/json`), indítások: `adatok/inditasok_pc.csv`. A GitHub `--hol github`-bal fut.
+Egy nap teljes adata = az adott nap összes `adatok/napi/ÉÉÉÉ-HH-NN*.csv` fájlja.
+
 A 2026-12-05 és 12-06 `_resnweb` fájljai NEM mért adatok: a mérés akkor hibás volt, és
 Attila kérésére a 12-04-i mérés értékeivel pótoltuk (a 12-04-i ablakon túli 1–2 éj a 12-07-iből).
 Felismerhetők: a naplóban `"potolt": true` és `"eredmeny": "potolt"`, a CSV `nyers` oszlopában `potolt:<nap>`.
+
+Udvarias tempó: ugyanarra a szerverre legalább 2 mp telik el két kérés között, HTTP 429-nél
+(„túl sok kérés”) a mérés kivárja, amennyit a szerver kér (legfeljebb 2 percet), és újrapróbálja.
 
 ## Felépítés
 

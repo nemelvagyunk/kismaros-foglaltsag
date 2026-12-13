@@ -26,13 +26,35 @@ class Munkamenet:
         self.op.addheaders = [("User-Agent", UA), ("Accept-Language", "hu-HU,hu;q=0.9,en;q=0.8")]
         self.referer = referer
 
+    # Udvarias tempó: ugyanarra a szerverre legalább ennyi másodperc teljen el két kérés között
+    # (a bliget.hu 2026-12-10 óta a gyors egymásutáni kérésekre HTTP 429-et ad).
+    TEMPO_MP = 2.0
+    _utolso_keres = {}
+
+    def _tempo(self, req):
+        gep = urllib.parse.urlsplit(req.full_url).hostname
+        varni = Munkamenet._utolso_keres.get(gep, 0) + self.TEMPO_MP - time.time()
+        if varni > 0:
+            time.sleep(varni)
+        Munkamenet._utolso_keres[gep] = time.time()
+
     def _nyit(self, req, timeout):
         utolso = None
-        for proba in range(3):
+        for proba in range(4):
+            self._tempo(req)
             try:
                 with self.op.open(req, timeout=timeout) as r:
                     return r.read().decode("utf-8", "replace")
             except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    # túl sok kérés: kivárjuk, amennyit a szerver kér (legfeljebb 2 percet)
+                    try:
+                        varj = float(e.headers.get("Retry-After") or 0)
+                    except ValueError:
+                        varj = 0
+                    utolso = e
+                    time.sleep(min(max(varj, 30 * (proba + 1)), 120))
+                    continue
                 if e.code < 500:
                     raise
                 utolso = e

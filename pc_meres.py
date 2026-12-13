@@ -1,13 +1,17 @@
-"""A RESnWEB-szállások (nethotelbooking.net) napi mérése Attila gépéről.
+"""A gépről mért szállások napi mérése (szallasok.csv: hol=gep).
 
-A foglalómotor robotszűrője a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem
-engedi át, otthoni kapcsolatról viszont rendesen kiszolgál. Ezért ezt a 8 szállást (Bérc, 3SIDE,
-LombTerasz, Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland) innen mérjük, a többit a GitHub.
+Ezek oldala a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem engedi át, otthoni
+kapcsolatról viszont rendesen kiszolgál:
+  - 8 RESnWEB-szállás (nethotelbooking.net robotszűrője, 2026-12-07 óta): Bérc, 3SIDE, LombTerasz,
+    Moodhouse, Forest Chill, Vörösbegy, MÁK, Woodland;
+  - 3 Rackhost-tárhelyű oldal (HTTP 403 a GitHubról, 2026-12-13 óta): Aligvárlak, Lombkabin, Tölgyudvar.
+A többit a GitHub méri.
 
 A Windows Feladatütemező indítja naponta 04:55-kor („Kismaros RESnWEB meres”), és ehhez a gépet
 alvó módból fel is ébreszti; ha a gép teljesen ki van kapcsolva, bekapcsolás után fut le. Lépések:
-  git pull → ha ma még nincs RESnWEB-mérés: python futtat.py --motor resnweb --utotag _resnweb
-  → adatok/napi/ÉÉÉÉ-HH-NN_resnweb.csv, adatok/naplo/ÉÉÉÉ-HH-NN_resnweb.json
+  git pull → ha ma még nincs gépes mérés: python futtat.py --hol gep --utotag _gep
+  → adatok/napi/ÉÉÉÉ-HH-NN_gep.csv, adatok/naplo/ÉÉÉÉ-HH-NN_gep.json
+  (2026-12-13 előtt: ..._resnweb.csv / .json)
   → egy sor az adatok/inditasok_pc.csv-ben → commit + push a GitHubra.
 Részletes napló a gépen: pc_meres.log (nincs a repóban).
 Kézi futtatás: python pc_meres.py
@@ -42,7 +46,7 @@ def fut(*parancs, ellenoriz=True):
 
 def main():
     nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
-    naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_resnweb.json"
+    naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_gep.json"
     log(f"--- indulás ({nap})")
     # alvásból ébredés után a hálózat néha csak fél perc múlva áll fel
     for kiserlet in range(6):
@@ -52,9 +56,9 @@ def main():
     else:
         raise RuntimeError("a git pull 2 percig sem sikerült (nincs hálózat?)")
     if naplo_fajl.exists():
-        log("a mai RESnWEB-mérés már megvan, kihagyva")
+        log("a mai gépes mérés már megvan, kihagyva")
         return
-    meres = fut(sys.executable, "futtat.py", "--napok", "60", "--motor", "resnweb", "--utotag", "_resnweb",
+    meres = fut(sys.executable, "futtat.py", "--napok", "60", "--hol", "gep", "--utotag", "_gep",
                 ellenoriz=False)
     ok = hiba = 0
     if naplo_fajl.exists():
@@ -68,9 +72,9 @@ def main():
             f.write("nap;tipus;inditas_helyi;teendo\n")
         f.write(f"{nap};pc;{dt.datetime.now():%H:%M};mérés ({ok} rendben, {hiba} hiba, kilépési kód {meres.returncode})\n")
     # csak a saját fájljainkat töltjük fel (a gépen lehetnek régi, a repóból már törölt adatfájlok)
-    fajlok = [f"adatok/napi/{nap}_resnweb.csv", f"adatok/naplo/{nap}_resnweb.json", "adatok/inditasok_pc.csv"]
+    fajlok = [f"adatok/napi/{nap}_gep.csv", f"adatok/naplo/{nap}_gep.json", "adatok/inditasok_pc.csv"]
     fut("git", "add", "--", *[f for f in fajlok if (HELY / f).exists()])
-    fut("git", "commit", "--quiet", "-m", f"Napi mérés {nap} – RESnWEB a gépről ({ok}/{ok + hiba} rendben)")
+    fut("git", "commit", "--quiet", "-m", f"Napi mérés {nap} – a gépről ({ok}/{ok + hiba} rendben)")
     for _ in range(2):
         fut("git", "pull", "--rebase", "--quiet")
         if fut("git", "push", "--quiet", ellenoriz=False).returncode == 0:
