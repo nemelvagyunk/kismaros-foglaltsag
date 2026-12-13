@@ -54,6 +54,9 @@ jobs:
         # Néhány szállást Attila gépe méri (pc_meres.py, szallasok.csv: hol=gep), mert az oldaluk
         # a GitHub gépeiről jövő lekéréseket nem engedi át (RESnWEB-robotszűrő, Rackhost 403).
         run: python futtat.py --napok 60 --hol github
+      - name: Hiányzó napok pótlása (bevett módszer, potlas.py)
+        if: always()
+        run: python3 potlas.py
       - name: Adatok mentése a repóba
         if: always()
         run: |

@@ -40,9 +40,15 @@ Kimenet: `adatok/napi/ÉÉÉÉ-HH-NN_gep.csv` és `adatok/naplo/ÉÉÉÉ-HH-NN_g
 `…_resnweb.csv/json`), indítások: `adatok/inditasok_pc.csv`. A GitHub `--hol github`-bal fut.
 Egy nap teljes adata = az adott nap összes `adatok/napi/ÉÉÉÉ-HH-NN*.csv` fájlja.
 
-A 2026-12-05 és 12-06 `_resnweb` fájljai NEM mért adatok: a mérés akkor hibás volt, és
-Attila kérésére a 12-04-i mérés értékeivel pótoltuk (a 12-04-i ablakon túli 1–2 éj a 12-07-iből).
-Felismerhetők: a naplóban `"potolt": true` és `"eredmeny": "potolt"`, a CSV `nyers` oszlopában `potolt:<nap>`.
+### Hiányzó mérések pótlása (bevett módszer, Attila döntése, 2026-12-13)
+
+Ha egy szállás mérése egy nap hibás volt vagy elmaradt, a `potlas.py` (minden GitHub-futás végén
+magától lefut) a lezárt napokra pótolja: az éjek a szállás legutóbbi sikeres méréséből, az ablakon
+túli éjek a hiány utáni első sikeres mérésből (ha még nincs, „ismeretlen”). A pótolt sorok külön
+fájlban vannak: `adatok/napi/ÉÉÉÉ-HH-NN_potolt.csv`, `adatok/naplo/ÉÉÉÉ-HH-NN_potolt.json`; a `nyers`
+oszlop `potolt:<forrás nap>|…`, a naplóban `"potolt": true`. Ezek NEM mért adatok: a betelési görbéhez
+(mi változott egyik napról a másikra) ki kell hagyni őket. A szkript minden futáskor az összes
+`_potolt` fájlt újraszámolja. A 2026-12-05 és 12-06 `_resnweb` fájljai ugyanígy, kézzel pótolt napok.
 
 Udvarias tempó: ugyanarra a szerverre legalább 2 mp telik el két kérés között, HTTP 429-nél
 („túl sok kérés”) a mérés kivárja, amennyit a szerver kér (legfeljebb 2 percet), és újrapróbálja.

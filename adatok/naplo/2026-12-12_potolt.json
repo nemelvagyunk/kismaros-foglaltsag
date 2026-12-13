@@ -1,0 +1,21 @@
+{
+ "meres_nap": "2026-12-12",
+ "elso_ej": "2026-12-13",
+ "napok": 60,
+ "potolt": true,
+ "megjegyzes": "NEM mért adat: a szállás mérése ezen a napon hibás volt vagy elmaradt. Az éjek a legutóbbi sikeres mérésből, az ablakon túliak a következő sikeres mérésből (ha van), különben ismeretlen. Lásd potlas.py.",
+ "szallasok": [
+  {
+   "id": "37",
+   "szallas": "DÉZSAVŰ",
+   "motor": "wpbc",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-09",
+   "forras_utana": "2026-12-13",
+   "napok": 60,
+   "szabad": 46,
+   "foglalt": 13,
+   "zarva": 1
+  }
+ ]
+}
