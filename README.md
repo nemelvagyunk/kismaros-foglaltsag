@@ -52,6 +52,11 @@ oszlop `potolt:<forrás nap>|…`, a naplóban `"potolt": true`. Ezek NEM mért 
 
 Udvarias tempó: ugyanarra a szerverre legalább 2 mp telik el két kérés között, HTTP 429-nél
 („túl sok kérés”) a mérés kivárja, amennyit a szerver kér (legfeljebb 2 percet), és újrapróbálja.
+A RESnWEB szűrője 2026-12-14 óta sebességkorlátot is alkalmaz (a hajnali sorozat végén lévő házak
+HTTP 403-at kaptak, órákkal később ugyanaz átment), ezért ott lassabban mérünk: egy házon belül
+5 mp a kérések között, két ház között 75 mp szünet. A gép `--ujraprobal 5`-tel fut: ami így is
+403-at vagy 429-et kap, azt 5 perc múlva még egyszer megpróbálja (a naplóban `"ujraprobalva": true`).
+A gépes mérés így kb. 12–25 percig tart; a Feladatütemező időkorlátja 1 óra.
 
 ## Felépítés
 
