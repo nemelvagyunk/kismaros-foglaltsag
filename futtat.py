@@ -9,7 +9,9 @@ ahol az "ej" az az éjszaka, amely azon a napon kezdődik.
 A futás összesítője: adatok/naplo/ÉÉÉÉ-HH-NN.json és (GitHubon) a job summary.
 
 Használat:  python futtat.py [--napok 60] [--csak 1,6,8] [--hol github|gep] [--utotag _gep]
-                              [--motor resnweb] [--kihagy-motor resnweb]
+                              [--motor resnweb] [--kihagy-motor resnweb] [--ujraprobal 5]
+A --ujraprobal N kapcsolóval a HTTP 403 / 429 miatt kimaradt szállásokat N perc múlva még
+egyszer megpróbálja (a gép --ujraprobal 5-tel fut).
 Néhány szállás oldala a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem
 engedi át, otthoni kapcsolatról viszont rendesen kiszolgál: ezeket Attila gépe méri
 (pc_meres.py). Hogy melyiket ki méri, a szallasok.csv 'hol' oszlopa mondja meg (github / gep).
@@ -53,6 +55,8 @@ def main():
     ap.add_argument("--kihagy-motor", default="", help="ezeket a foglalómotorokat kihagyja (vesszővel)")
     ap.add_argument("--utotag", default="", help="a kimeneti fájlnév utótagja, pl. _gep")
     ap.add_argument("--hol", default="", help="csak a szallasok.csv 'hol' oszlopa szerinti szállások (github / gep)")
+    ap.add_argument("--ujraprobal", type=float, default=0,
+                    help="a 403/429 miatt kimaradt szállásokat ennyi perc múlva még egyszer megpróbálja (0 = nem)")
     args = ap.parse_args()
 
     ma = dt.datetime.now(ZoneInfo("Europe/Budapest")).date()
@@ -64,8 +68,29 @@ def main():
 
     os.makedirs(os.path.join(args.kimenet, "napi"), exist_ok=True)
     os.makedirs(os.path.join(args.kimenet, "naplo"), exist_ok=True)
-    kimenet = []
-    naplo = []
+
+    def mer_egy(sor):
+        """Egy szállás mérése: (sorok, naplóbejegyzés)."""
+        motor = sor["motor"]
+        t0 = time.time()
+        try:
+            napok = ADAPTEREK[motor](sor, kezdo, args.napok)
+        except Exception as e:
+            print(f"HIBA {sor['id']:>3} {sor['nev'][:32]:32} {motor:8} {type(e).__name__}: {e}", flush=True)
+            traceback.print_exc(limit=1)
+            return [], {"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "hiba",
+                        "hiba": f"{type(e).__name__}: {e}"[:300]}
+        sorok_ki = [[ma.isoformat(), sor["id"], sor["nev"], nap.isoformat(), allapot, nyers]
+                    for nap, allapot, nyers in napok]
+        db = {a: sum(1 for _, x, _ in napok if x == a) for a in (FOGLALT, SZABAD, ZARVA, RESZBEN, ISMERETLEN)}
+        db14 = sum(1 for n, x, _ in napok if x == FOGLALT and (n - kezdo).days < 14)
+        print(f"OK   {sor['id']:>3} {sor['nev'][:32]:32} {motor:8} foglalt {db[FOGLALT]:>2}/{len(napok)} "
+              f"(14 nap: {db14}) részben {db[RESZBEN]} zárva {db[ZARVA]} ismeretlen {db[ISMERETLEN]}", flush=True)
+        return sorok_ki, {"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "ok",
+                          "napok": len(napok), "foglalt_14": db14, **db, "ido_s": round(time.time() - t0, 1)}
+
+    mert = []          # a mérendő szállások, a szallasok.csv sorrendjében
+    eredmeny = {}      # id -> (sorok, naplóbejegyzés)
     for sor in sorok:
         if csak and sor["id"] not in csak:
             continue
@@ -74,26 +99,32 @@ def main():
             continue
         if args.hol and (sor.get("hol") or "github") != args.hol:
             continue
+        mert.append(sor)
         if motor not in ADAPTEREK:
-            naplo.append({"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "nincs bekötve"})
+            eredmeny[sor["id"]] = ([], {"id": sor["id"], "szallas": sor["nev"], "motor": motor,
+                                        "eredmeny": "nincs bekötve"})
             continue
-        t0 = time.time()
-        try:
-            napok = ADAPTEREK[motor](sor, kezdo, args.napok)
-            for nap, allapot, nyers in napok:
-                kimenet.append([ma.isoformat(), sor["id"], sor["nev"], nap.isoformat(), allapot, nyers])
-            db = {a: sum(1 for _, x, _ in napok if x == a) for a in (FOGLALT, SZABAD, ZARVA, RESZBEN, ISMERETLEN)}
-            db14 = sum(1 for n, x, _ in napok if x == FOGLALT and (n - kezdo).days < 14)
-            naplo.append({"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "ok",
-                          "napok": len(napok), "foglalt_14": db14, **db, "ido_s": round(time.time() - t0, 1)})
-            print(f"OK   {sor['id']:>3} {sor['nev'][:32]:32} {motor:8} foglalt {db[FOGLALT]:>2}/{len(napok)} "
-                  f"(14 nap: {db14}) részben {db[RESZBEN]} zárva {db[ZARVA]} ismeretlen {db[ISMERETLEN]}", flush=True)
-        except Exception as e:
-            naplo.append({"id": sor["id"], "szallas": sor["nev"], "motor": motor, "eredmeny": "hiba",
-                          "hiba": f"{type(e).__name__}: {e}"[:300]})
-            print(f"HIBA {sor['id']:>3} {sor['nev'][:32]:32} {motor:8} {type(e).__name__}: {e}", flush=True)
-            traceback.print_exc(limit=1)
+        eredmeny[sor["id"]] = mer_egy(sor)
         time.sleep(1)
+
+    # Második kör: ami sebességkorlát vagy robotszűrő miatt (HTTP 403 / 429) maradt ki, azt
+    # pár perc szünet után még egyszer, egyenként megpróbáljuk (2026-12-14 óta a RESnWEB
+    # szűrője a hajnali sorozat végén lévő szállásokat 403-mal utasítja el).
+    ujra = [sor for sor in mert if eredmeny[sor["id"]][1]["eredmeny"] == "hiba"
+            and any(k in eredmeny[sor["id"]][1]["hiba"] for k in ("HTTP Error 403", "HTTP Error 429"))]
+    if ujra and args.ujraprobal > 0:
+        print(f"{len(ujra)} szállás 403/429 miatt kimaradt; {args.ujraprobal:g} perc múlva újrapróbálom: "
+              + ", ".join(s["nev"] for s in ujra), flush=True)
+        time.sleep(args.ujraprobal * 60)
+        for sor in ujra:
+            elso_hiba = eredmeny[sor["id"]][1]["hiba"]
+            sorok_ki, bejegyzes = mer_egy(sor)
+            bejegyzes["ujraprobalva"] = True
+            bejegyzes["elso_hiba"] = elso_hiba
+            eredmeny[sor["id"]] = (sorok_ki, bejegyzes)
+
+    kimenet = [r for sor in mert for r in eredmeny[sor["id"]][0]]
+    naplo = [eredmeny[sor["id"]][1] for sor in mert]
 
     fajl = os.path.join(args.kimenet, "napi", f"{ma.isoformat()}{args.utotag}.csv")
     with open(fajl, "w", encoding="utf-8", newline="") as f:
@@ -113,7 +144,7 @@ def main():
             continue
         if n["eredmeny"] == "ok":
             sor_md.append(f"| {n['szallas']} | {n['motor']} | {n[FOGLALT]}/{n['napok']} | {n['foglalt_14']}/14 | "
-                          f"{n[RESZBEN]} | {n[ZARVA]} | {n[ISMERETLEN]} | ok |")
+                          f"{n[RESZBEN]} | {n[ZARVA]} | {n[ISMERETLEN]} | ok{' (2. körben)' if n.get('ujraprobalva') else ''} |")
         else:
             sor_md.append(f"| {n['szallas']} | {n['motor']} | – | – | – | – | – | HIBA: {n['hiba'][:80]} |")
     osszeg = (f"**Mérés {ma.isoformat()}: {len(ok)} szállás rendben, {len(hiba)} hiba, "

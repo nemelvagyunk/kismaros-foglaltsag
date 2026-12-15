@@ -11,6 +11,13 @@ szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem engedi 
 a böngészőt sem. A szűrőt nem játsszuk ki: ezt a 8 szállást Attila gépe méri, otthoni
 kapcsolatról, ahol az oldal szűrő nélkül, rendesen kiszolgál (pc_meres.py). Ha mégis üres vagy
 ellenőrző oldal jön, rövid várakozás után még kétszer próbálkozunk, aztán hibát jelzünk.
+
+2026-12-14 óta a szűrő sebességkorlátot is alkalmaz: ha rövid idő alatt sok szállást kérdezünk le
+egymás után, a sor végén lévők HTTP 403-at kapnak (pár órával később ugyanaz a lekérés átmegy).
+Ezért udvariasan széthúzzuk a lekéréseket: egy szálláson belül legalább KERES_TEMPO_MP másodperc
+telik el két kérés között, két szállás között pedig legalább SZALLAS_SZUNET_MP másodperc.
+(Egy szállás = 1 oldal + havonta 1 naptárkérés, 60 napra 3–4 kérés.) Ami így is 403-at kap, azt
+a futtat.py --ujraprobal kapcsolója pár perc múlva még egyszer megpróbálja.
 """
 import datetime as dt
 import re
@@ -22,13 +29,33 @@ ALAP = "https://nethotelbooking.net"
 SID = re.compile(r"location\.hash\s*=\s*'([A-Z0-9]{20,})'")
 HID = re.compile(r"images\.resnweb\.net/(\d+)/")
 
+KERES_TEMPO_MP = 5.0       # két kérés között ugyanazon a szálláson belül
+SZALLAS_SZUNET_MP = 75.0   # két szállás lekérése között
+_utolso_vege = 0.0
+
+
+def _szunet():
+    varni = _utolso_vege + SZALLAS_SZUNET_MP - time.time()
+    if varni > 0:
+        time.sleep(varni)
+
 
 def mer(slug, kezdo, napok, egysegek=1):
+    global _utolso_vege
+    _szunet()
+    try:
+        return _mer(slug, kezdo, napok, egysegek)
+    finally:
+        _utolso_vege = time.time()
+
+
+def _mer(slug, kezdo, napok, egysegek):
     url = f"{ALAP}/hotels/{slug}/"
     for kiserlet in range(3):
         if kiserlet:
             time.sleep(20 * kiserlet)
         s = Munkamenet()
+        s.TEMPO_MP = KERES_TEMPO_MP
         try:
             oldal = s.get(url)
         except Exception:

@@ -9,7 +9,8 @@ A többit a GitHub méri.
 
 A Windows Feladatütemező indítja naponta 04:55-kor („Kismaros RESnWEB meres”), és ehhez a gépet
 alvó módból fel is ébreszti; ha a gép teljesen ki van kapcsolva, bekapcsolás után fut le. Lépések:
-  git pull → ha ma még nincs gépes mérés: python futtat.py --hol gep --utotag _gep
+  git pull → ha ma még nincs gépes mérés: python futtat.py --hol gep --utotag _gep --ujraprobal 5
+  (a RESnWEB-házak között 75 mp szünettel; a 403-at kapottakat 5 perc múlva még egyszer; ~15–25 perc)
   → adatok/napi/ÉÉÉÉ-HH-NN_gep.csv, adatok/naplo/ÉÉÉÉ-HH-NN_gep.json
   (2026-12-13 előtt: ..._resnweb.csv / .json)
   → egy sor az adatok/inditasok_pc.csv-ben → commit + push a GitHubra.
@@ -58,8 +59,10 @@ def main():
     if naplo_fajl.exists():
         log("a mai gépes mérés már megvan, kihagyva")
         return
+    # --ujraprobal 5: ami a hajnali sorozatban 403/429-et kap (RESnWEB-sebességkorlát), azt
+    # 5 perc múlva még egyszer megpróbáljuk
     meres = fut(sys.executable, "futtat.py", "--napok", "60", "--hol", "gep", "--utotag", "_gep",
-                ellenoriz=False)
+                "--ujraprobal", "5", ellenoriz=False)
     ok = hiba = 0
     if naplo_fajl.exists():
         sz = json.loads(naplo_fajl.read_text(encoding="utf-8"))["szallasok"]
