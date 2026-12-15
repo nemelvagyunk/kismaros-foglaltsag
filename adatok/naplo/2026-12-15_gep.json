@@ -91,8 +91,17 @@
    "id": "26",
    "szallas": "Vörösbegy Vendégház",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "HTTPError: HTTP Error 403: Forbidden"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 10,
+   "foglalt": 19,
+   "szabad": 41,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "elso_hiba": "HTTPError: HTTP Error 403: Forbidden",
+   "kesobb_merve": "07:51"
   },
   {
    "id": "27",
@@ -112,8 +121,17 @@
    "id": "28",
    "szallas": "MÁK Kismaros",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "HTTPError: HTTP Error 403: Forbidden"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 9,
+   "foglalt": 15,
+   "szabad": 45,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 89.3,
+   "elso_hiba": "HTTPError: HTTP Error 403: Forbidden",
+   "kesobb_merve": "07:51"
   },
   {
    "id": "39",
@@ -133,8 +151,17 @@
    "id": "41",
    "szallas": "Woodland Lodge",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "HTTPError: HTTP Error 403: Forbidden"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 12,
+   "foglalt": 38,
+   "szabad": 22,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 89.3,
+   "elso_hiba": "HTTPError: HTTP Error 403: Forbidden",
+   "kesobb_merve": "07:51"
   }
  ]
 }
