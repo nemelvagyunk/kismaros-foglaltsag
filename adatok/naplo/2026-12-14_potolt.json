@@ -11,11 +11,10 @@
    "motor": "resnweb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-13",
-   "forras_utana": null,
+   "forras_utana": "2026-12-15",
    "napok": 60,
-   "szabad": 44,
-   "foglalt": 15,
-   "ismeretlen": 1
+   "szabad": 45,
+   "foglalt": 15
   },
   {
    "id": "41",
@@ -23,11 +22,10 @@
    "motor": "resnweb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-13",
-   "forras_utana": null,
+   "forras_utana": "2026-12-15",
    "napok": 60,
-   "foglalt": 34,
-   "szabad": 25,
-   "ismeretlen": 1
+   "foglalt": 35,
+   "szabad": 25
   }
  ]
 }
