@@ -15,7 +15,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 4.0
+   "ido_s": 4.1
   },
   {
    "id": "3",
@@ -29,7 +29,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 1.9
+   "ido_s": 2.5
   },
   {
    "id": "4",
@@ -43,7 +43,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 8.1
+   "ido_s": 4.8
   },
   {
    "id": "7",
@@ -57,7 +57,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 3.6
+   "ido_s": 3.5
   },
   {
    "id": "8",
@@ -85,7 +85,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 51,
-   "ido_s": 9.9
+   "ido_s": 8.7
   },
   {
    "id": "16",
@@ -127,7 +127,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 2.0
+   "ido_s": 4.0
   },
   {
    "id": "21",
@@ -141,7 +141,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 2.2
+   "ido_s": 2.3
   },
   {
    "id": "23",
@@ -155,7 +155,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 1.5
+   "ido_s": 1.6
   },
   {
    "id": "25",
@@ -169,7 +169,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 2.2
+   "ido_s": 2.3
   },
   {
    "id": "29",
@@ -183,7 +183,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 9.4
+   "ido_s": 8.7
   },
   {
    "id": "30",
@@ -197,7 +197,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 7.0
+   "ido_s": 7.3
   },
   {
    "id": "31",
@@ -211,7 +211,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 3.5
+   "ido_s": 5.2
   },
   {
    "id": "32",
@@ -225,7 +225,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 8.0
+   "ido_s": 10.4
   },
   {
    "id": "34",
@@ -239,7 +239,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 7.2
+   "ido_s": 8.2
   },
   {
    "id": "35",
@@ -253,7 +253,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 7.1
+   "ido_s": 5.5
   },
   {
    "id": "36",
@@ -267,7 +267,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 3.9
+   "ido_s": 4.0
   },
   {
    "id": "37",
@@ -281,7 +281,7 @@
    "zarva": 1,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 64.7
+   "ido_s": 64.6
   },
   {
    "id": "38",
@@ -295,7 +295,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 2.2
+   "ido_s": 2.3
   },
   {
    "id": "40",
@@ -309,7 +309,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 12.5
+   "ido_s": 14.2
   },
   {
    "id": "42",
@@ -323,7 +323,7 @@
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 2.2
+   "ido_s": 2.8
   }
  ]
 }
