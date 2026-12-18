@@ -58,7 +58,7 @@ meres_nap;szallas_id;szallas;ej;allapot;nyers
 2026-12-17;6;3SIDE Dunakanyar;2027-02-12;szabad;potolt:2026-12-16|jelolt
 2026-12-17;6;3SIDE Dunakanyar;2027-02-13;szabad;potolt:2026-12-16|cta+ctd
 2026-12-17;6;3SIDE Dunakanyar;2027-02-14;szabad;potolt:2026-12-16|jelolt
-2026-12-17;6;3SIDE Dunakanyar;2027-02-15;ismeretlen;potolt:-
+2026-12-17;6;3SIDE Dunakanyar;2027-02-15;szabad;potolt:2026-12-18|jelolt
 2026-12-17;9;LombTerasz;2026-12-18;foglalt;potolt:2026-12-16|closed
 2026-12-17;9;LombTerasz;2026-12-19;foglalt;potolt:2026-12-16|cta+ctd+closed
 2026-12-17;9;LombTerasz;2026-12-20;foglalt;potolt:2026-12-16|closed
@@ -118,7 +118,7 @@ meres_nap;szallas_id;szallas;ej;allapot;nyers
 2026-12-17;9;LombTerasz;2027-02-12;szabad;potolt:2026-12-16|jelolt
 2026-12-17;9;LombTerasz;2027-02-13;szabad;potolt:2026-12-16|cta+ctd
 2026-12-17;9;LombTerasz;2027-02-14;szabad;potolt:2026-12-16|jelolt
-2026-12-17;9;LombTerasz;2027-02-15;ismeretlen;potolt:-
+2026-12-17;9;LombTerasz;2027-02-15;foglalt;potolt:2026-12-18|closed
 2026-12-17;19;Moodhouse 2623;2026-12-18;szabad;potolt:2026-12-16|jelolt
 2026-12-17;19;Moodhouse 2623;2026-12-19;foglalt;potolt:2026-12-16|closed
 2026-12-17;19;Moodhouse 2623;2026-12-20;foglalt;potolt:2026-12-16|closed
@@ -358,7 +358,7 @@ meres_nap;szallas_id;szallas;ej;allapot;nyers
 2026-12-17;28;MÁK Kismaros;2027-02-12;szabad;potolt:2026-12-16
 2026-12-17;28;MÁK Kismaros;2027-02-13;szabad;potolt:2026-12-16
 2026-12-17;28;MÁK Kismaros;2027-02-14;szabad;potolt:2026-12-16
-2026-12-17;28;MÁK Kismaros;2027-02-15;ismeretlen;potolt:-
+2026-12-17;28;MÁK Kismaros;2027-02-15;szabad;potolt:2026-12-18
 2026-12-17;41;Woodland Lodge;2026-12-18;foglalt;potolt:2026-12-16|closed
 2026-12-17;41;Woodland Lodge;2026-12-19;foglalt;potolt:2026-12-16|closed
 2026-12-17;41;Woodland Lodge;2026-12-20;foglalt;potolt:2026-12-16|closed

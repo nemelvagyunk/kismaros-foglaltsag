@@ -11,11 +11,10 @@
    "motor": "resnweb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-16",
-   "forras_utana": null,
+   "forras_utana": "2026-12-18",
    "napok": 60,
    "foglalt": 16,
-   "szabad": 43,
-   "ismeretlen": 1
+   "szabad": 44
   },
   {
    "id": "9",
@@ -23,11 +22,10 @@
    "motor": "resnweb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-16",
-   "forras_utana": null,
+   "forras_utana": "2026-12-18",
    "napok": 60,
-   "foglalt": 38,
-   "szabad": 21,
-   "ismeretlen": 1
+   "foglalt": 39,
+   "szabad": 21
   },
   {
    "id": "19",
@@ -71,11 +69,10 @@
    "motor": "resnweb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-16",
-   "forras_utana": null,
+   "forras_utana": "2026-12-18",
    "napok": 60,
-   "szabad": 43,
-   "foglalt": 16,
-   "ismeretlen": 1
+   "szabad": 44,
+   "foglalt": 16
   },
   {
    "id": "41",
