@@ -1,0 +1,112 @@
+{
+ "meres_nap": "2026-12-18",
+ "elso_ej": "2026-12-19",
+ "napok": 60,
+ "szallasok": [
+  {
+   "id": "1",
+   "szallas": "Bérc Kabin",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 51,
+   "szabad": 9,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3
+  },
+  {
+   "id": "5",
+   "szallas": "Aligvárlak Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 31,
+   "szabad": 29,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 2.3
+  },
+  {
+   "id": "6",
+   "szallas": "3SIDE Dunakanyar",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "9",
+   "szallas": "LombTerasz",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "19",
+   "szallas": "Moodhouse 2623",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "24",
+   "szallas": "Forest Chill",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "26",
+   "szallas": "Vörösbegy Vendégház",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "27",
+   "szallas": "Lombkabin",
+   "motor": "cozystay",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 9,
+   "foglalt": 36,
+   "szabad": 8,
+   "zarva": 16,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 5.0
+  },
+  {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "id": "39",
+   "szallas": "Tölgyudvar Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 49,
+   "szabad": 11,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 4.1
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "hiba",
+   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  }
+ ]
+}
