@@ -18,6 +18,9 @@ Ezért udvariasan széthúzzuk a lekéréseket: egy szálláson belül legalább
 telik el két kérés között, két szállás között pedig legalább SZALLAS_SZUNET_MP másodperc.
 (Egy szállás = 1 oldal + havonta 1 naptárkérés, 60 napra 3–4 kérés.) Ami így is 403-at kap, azt
 a futtat.py --ujraprobal kapcsolója pár perc múlva még egyszer megpróbálja.
+2026-12-17 óta a szűrő a sorozat közben 403 helyett üres (nem JSON) választ is ad a naptárkérésre;
+ezt is „később újrapróbálandó” hibának jelezzük, és amit a hajnali mérés így sem kap meg, azt a
+gép 06:30-as és 10:00-s pótló köre (pc_meres.py --potlo) méri le.
 """
 import datetime as dt
 import re
@@ -72,7 +75,12 @@ def _mer(slug, kezdo, napok, egysegek):
         adat = {"sid": sid, "method[name]": "get_events", "method[params][hotelID]": hid,
                 "method[params][lang]": "hu", "method[params][year]": str(y),
                 "method[params][month]": f"{m:02d}"}
-        j = s.post_json(f"{ALAP}/ajax/booking/index", adat, referer=url)
+        try:
+            j = s.post_json(f"{ALAP}/ajax/booking/index", adat, referer=url)
+        except ValueError:
+            # 2026-12-17 óta a szűrő a sorozat közben nem 403-at, hanem üres / ellenőrző választ ad
+            raise RuntimeError("a naptár nem adott adatot (a robotszűrő ellenőrző válasza) – "
+                               "később újrapróbáljuk") from None
         blokk = j.get("0") or {}
         for e in blokk.get("closed") or []:
             try:

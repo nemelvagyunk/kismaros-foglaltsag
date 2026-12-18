@@ -16,10 +16,21 @@ alvó módból fel is ébreszti; ha a gép teljesen ki van kapcsolva, bekapcsol�
   → egy sor az adatok/inditasok_pc.csv-ben → commit + push a GitHubra.
 Részletes napló a gépen: pc_meres.log (nincs a repóban).
 Kézi futtatás: python pc_meres.py
+
+Pótló kör (2026-12-18 óta): python pc_meres.py --potlo — a Feladatütemező 06:30-kor és 10:00-kor
+indítja („Kismaros potlo meres”). Megnézi a mai GitHub-naplót (adatok/naplo/ÉÉÉÉ-HH-NN.json) és a
+gépes naplót (…_gep.json), és ami ma valamelyikben hibás lett és még nincs meg, azt a gépről
+lemérik (a GitHub gépeit a tárhelyek szűrői néha napokra kitiltják, a RESnWEB pedig hajnalban
+ellenőrző választ adhat). Az eredmény a mai _gep fájlokba kerül, a naplóban "kesobb_merve": "ÓÓ:PP",
+a GitHub helyett mért szállásnál "github_helyett": true. Ha a mai gépes mérés még meg sem volt,
+a pótló kör azt futtatja le. Ha nincs mit pótolni, nem csinál semmit.
 """
+import csv
 import datetime as dt
 import json
 import os
+import shutil
+import tempfile
 import pathlib
 import subprocess
 import sys
@@ -45,17 +56,103 @@ def fut(*parancs, ellenoriz=True):
     return r
 
 
-def main():
-    nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
-    naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_gep.json"
-    log(f"--- indulás ({nap})")
+def git_pull():
     # alvásból ébredés után a hálózat néha csak fél perc múlva áll fel
     for kiserlet in range(6):
         if fut("git", "pull", "--rebase", "--quiet", ellenoriz=False).returncode == 0:
-            break
+            return
         time.sleep(20)
+    raise RuntimeError("a git pull 2 percig sem sikerült (nincs hálózat?)")
+
+
+def feltolt(fajlok, uzenet, zaro_log):
+    fut("git", "add", "--", *[f for f in fajlok if (HELY / f).exists()])
+    fut("git", "commit", "--quiet", "-m", uzenet)
+    for _ in range(2):
+        fut("git", "pull", "--rebase", "--quiet")
+        if fut("git", "push", "--quiet", ellenoriz=False).returncode == 0:
+            log(zaro_log)
+            return
+    raise RuntimeError("a feltöltés (git push) nem sikerült")
+
+
+def potlo():
+    """A ma hibásan maradt szállások (GitHub vagy gép) utólagos mérése a gépről."""
+    nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
+    log(f"--- pótló kör ({nap})")
+    git_pull()
+    gep_naplo = HELY / "adatok" / "naplo" / f"{nap}_gep.json"
+    gh_naplo = HELY / "adatok" / "naplo" / f"{nap}.json"
+    if not gep_naplo.exists():
+        log("a mai gépes mérés még nem volt meg – most lefuttatom")
+        return main(pull=False)
+    gep = json.loads(gep_naplo.read_text(encoding="utf-8"))
+    rendben = {s["id"] for s in gep["szallasok"] if s["eredmeny"] == "ok"}
+    hibas = [s for s in gep["szallasok"] if s["eredmeny"] == "hiba"]
+    if gh_naplo.exists():
+        gh = json.loads(gh_naplo.read_text(encoding="utf-8"))
+        hibas += [s for s in gh["szallasok"] if s["eredmeny"] == "hiba" and s["id"] not in rendben]
     else:
-        raise RuntimeError("a git pull 2 percig sem sikerült (nincs hálózat?)")
+        log("a mai GitHub-mérés még nincs meg – csak a gépes hibákat nézem")
+    hibas = [s for s in hibas if s["id"] not in rendben]
+    if not hibas:
+        log("nincs mit pótolni")
+        return
+    ids = [s["id"] for s in hibas]
+    log(f"pótlandó: {', '.join(s['szallas'] for s in hibas)}")
+    ido = dt.datetime.now().strftime("%H:%M")
+    tmp = tempfile.mkdtemp(prefix="kismaros_potlo_")
+    try:
+        fut(sys.executable, "futtat.py", "--napok", "60", "--csak", ",".join(ids), "--ujraprobal", "5",
+            "--kimenet", tmp, ellenoriz=False)
+        uj_naplo = pathlib.Path(tmp) / "naplo" / f"{nap}.json"
+        if not uj_naplo.exists():
+            raise RuntimeError("a pótló mérés nem írt naplót")
+        uj = {s["id"]: s for s in json.loads(uj_naplo.read_text(encoding="utf-8"))["szallasok"]}
+        uj_ok = {i for i, s in uj.items() if s["eredmeny"] == "ok"}
+        uj_sorok = list(csv.reader(open(pathlib.Path(tmp) / "napi" / f"{nap}.csv", encoding="utf-8"),
+                                   delimiter=";"))[1:]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    sorrend = [r["id"] for r in csv.DictReader(open(HELY / "szallasok.csv", encoding="utf-8"), delimiter=";")]
+    if uj_ok:
+        napi = HELY / "adatok" / "napi" / f"{nap}_gep.csv"
+        regi = list(csv.reader(open(napi, encoding="utf-8"), delimiter=";"))
+        osszes = [r for r in regi[1:] if r[1] not in uj_ok] + [r for r in uj_sorok if r[1] in uj_ok]
+        osszes.sort(key=lambda r: (sorrend.index(r[1]) if r[1] in sorrend else 999, r[3]))
+        with open(napi, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter=";")
+            w.writerow(regi[0])
+            w.writerows(osszes)
+        gep_ids = [s["id"] for s in gep["szallasok"]]
+        for s in hibas:
+            if s["id"] not in uj_ok:
+                continue
+            b = dict(uj[s["id"]])
+            b.update({"elso_hiba": s["hiba"], "kesobb_merve": ido})
+            if s["id"] in gep_ids:
+                gep["szallasok"][gep_ids.index(s["id"])] = b
+            else:
+                b["github_helyett"] = True
+                gep["szallasok"].append(b)
+        gep["szallasok"].sort(key=lambda s: sorrend.index(s["id"]) if s["id"] in sorrend else 999)
+        gep_naplo.write_text(json.dumps(gep, ensure_ascii=False, indent=1), encoding="utf-8")
+    meg_hibas = [s["szallas"] for s in hibas if s["id"] not in uj_ok]
+    nevek = ", ".join(s["szallas"] for s in hibas if s["id"] in uj_ok) or "–"
+    with open(HELY / "adatok" / "inditasok_pc.csv", "a", encoding="utf-8", newline="") as f:
+        f.write(f"{nap};pc-potlo;{ido};pótló kör: {len(uj_ok)} rendben ({nevek}), {len(meg_hibas)} hiba"
+                + (f" ({', '.join(meg_hibas)})" if meg_hibas else "") + "\n")
+    feltolt([f"adatok/napi/{nap}_gep.csv", f"adatok/naplo/{nap}_gep.json", "adatok/inditasok_pc.csv"],
+            f"Pótló kör {nap} {ido} – a gépről ({len(uj_ok)}/{len(hibas)} rendben)",
+            f"pótló kör kész: {len(uj_ok)} rendben, {len(meg_hibas)} hiba, feltöltve")
+
+
+def main(pull=True):
+    nap = dt.datetime.now(ZoneInfo("Europe/Budapest")).date().isoformat()
+    naplo_fajl = HELY / "adatok" / "naplo" / f"{nap}_gep.json"
+    log(f"--- indulás ({nap})")
+    if pull:
+        git_pull()
     if naplo_fajl.exists():
         log("a mai gépes mérés már megvan, kihagyva")
         return
@@ -76,19 +173,13 @@ def main():
         f.write(f"{nap};pc;{dt.datetime.now():%H:%M};mérés ({ok} rendben, {hiba} hiba, kilépési kód {meres.returncode})\n")
     # csak a saját fájljainkat töltjük fel (a gépen lehetnek régi, a repóból már törölt adatfájlok)
     fajlok = [f"adatok/napi/{nap}_gep.csv", f"adatok/naplo/{nap}_gep.json", "adatok/inditasok_pc.csv"]
-    fut("git", "add", "--", *[f for f in fajlok if (HELY / f).exists()])
-    fut("git", "commit", "--quiet", "-m", f"Napi mérés {nap} – a gépről ({ok}/{ok + hiba} rendben)")
-    for _ in range(2):
-        fut("git", "pull", "--rebase", "--quiet")
-        if fut("git", "push", "--quiet", ellenoriz=False).returncode == 0:
-            log(f"kész: {ok} rendben, {hiba} hiba, feltöltve")
-            return
-    raise RuntimeError("a feltöltés (git push) nem sikerült")
+    feltolt(fajlok, f"Napi mérés {nap} – a gépről ({ok}/{ok + hiba} rendben)",
+            f"kész: {ok} rendben, {hiba} hiba, feltöltve")
 
 
 if __name__ == "__main__":
     try:
-        main()
+        potlo() if "--potlo" in sys.argv[1:] else main()
     except Exception as e:
         log(f"HIBA: {type(e).__name__}: {e}")
         sys.exit(1)

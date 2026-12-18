@@ -10,8 +10,8 @@ A futás összesítője: adatok/naplo/ÉÉÉÉ-HH-NN.json és (GitHubon) a job s
 
 Használat:  python futtat.py [--napok 60] [--csak 1,6,8] [--hol github|gep] [--utotag _gep]
                               [--motor resnweb] [--kihagy-motor resnweb] [--ujraprobal 5]
-A --ujraprobal N kapcsolóval a HTTP 403 / 429 miatt kimaradt szállásokat N perc múlva még
-egyszer megpróbálja (a gép --ujraprobal 5-tel fut).
+A --ujraprobal N kapcsolóval az átmeneti hiba (HTTP 403 / 429, robotszűrő-ellenőrzés, időtúllépés)
+miatt kimaradt szállásokat N perc múlva még egyszer megpróbálja (a gép --ujraprobal 5-tel fut).
 Néhány szállás oldala a szerverközpontokból (pl. a GitHub gépeiről) jövő lekéréseket nem
 engedi át, otthoni kapcsolatról viszont rendesen kiszolgál: ezeket Attila gépe méri
 (pc_meres.py). Hogy melyiket ki méri, a szallasok.csv 'hol' oszlopa mondja meg (github / gep).
@@ -46,6 +46,17 @@ ADAPTEREK = {
 }
 
 
+# Átmeneti (később valószínűleg átmenő) hibák: tiltás / túl sok kérés, robotszűrő-ellenőrzés
+# (üres vagy nem JSON válasz, hiányzó naptár), időtúllépés, hálózati hiba.
+ATMENETI = ("HTTP Error 403", "HTTP Error 429", "HTTP Error 5", "JSONDecodeError", "robotszűr",
+            "nem adott adatot", "nem található", "nem jött meg", "timed out", "URLError",
+            "RemoteDisconnected", "ConnectionReset", "TimeoutError")
+
+
+def ujraprobalhato(hiba):
+    return any(k in hiba for k in ATMENETI)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--napok", type=int, default=60)
@@ -56,7 +67,8 @@ def main():
     ap.add_argument("--utotag", default="", help="a kimeneti fájlnév utótagja, pl. _gep")
     ap.add_argument("--hol", default="", help="csak a szallasok.csv 'hol' oszlopa szerinti szállások (github / gep)")
     ap.add_argument("--ujraprobal", type=float, default=0,
-                    help="a 403/429 miatt kimaradt szállásokat ennyi perc múlva még egyszer megpróbálja (0 = nem)")
+                    help="az átmeneti hiba (403/429, robotszűrő, időtúllépés) miatt kimaradt szállásokat "
+                         "ennyi perc múlva még egyszer megpróbálja (0 = nem)")
     args = ap.parse_args()
 
     ma = dt.datetime.now(ZoneInfo("Europe/Budapest")).date()
@@ -107,13 +119,13 @@ def main():
         eredmeny[sor["id"]] = mer_egy(sor)
         time.sleep(1)
 
-    # Második kör: ami sebességkorlát vagy robotszűrő miatt (HTTP 403 / 429) maradt ki, azt
+    # Második kör: ami sebességkorlát, robotszűrő vagy időtúllépés miatt maradt ki, azt
     # pár perc szünet után még egyszer, egyenként megpróbáljuk (2026-12-14 óta a RESnWEB
     # szűrője a hajnali sorozat végén lévő szállásokat 403-mal utasítja el).
     ujra = [sor for sor in mert if eredmeny[sor["id"]][1]["eredmeny"] == "hiba"
-            and any(k in eredmeny[sor["id"]][1]["hiba"] for k in ("HTTP Error 403", "HTTP Error 429"))]
+            and ujraprobalhato(eredmeny[sor["id"]][1]["hiba"])]
     if ujra and args.ujraprobal > 0:
-        print(f"{len(ujra)} szállás 403/429 miatt kimaradt; {args.ujraprobal:g} perc múlva újrapróbálom: "
+        print(f"{len(ujra)} szállás átmeneti hiba miatt kimaradt; {args.ujraprobal:g} perc múlva újrapróbálom: "
               + ", ".join(s["nev"] for s in ujra), flush=True)
         time.sleep(args.ujraprobal * 60)
         for sor in ujra:
