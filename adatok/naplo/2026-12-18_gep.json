@@ -383,9 +383,19 @@
    "id": "41",
    "szallas": "Woodland Lodge",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 38,
+   "szabad": 22,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "23:57",
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   }
  ],
- "utolso_resnweb": "2026-12-18T23:36:17+01:00"
+ "utolso_resnweb": "2026-12-18T23:57:18+01:00"
 }
