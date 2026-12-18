@@ -23,7 +23,8 @@ gépes naplót (…_gep.json), és ami ma valamelyikben hibás lett és még nin
 lemérik (a GitHub gépeit a tárhelyek szűrői néha napokra kitiltják, a RESnWEB pedig hajnalban
 ellenőrző választ adhat). Az eredmény a mai _gep fájlokba kerül, a naplóban "kesobb_merve": "ÓÓ:PP",
 a GitHub helyett mért szállásnál "github_helyett": true. Ha a mai gépes mérés még meg sem volt,
-a pótló kör azt futtatja le. Ha nincs mit pótolni, nem csinál semmit.
+legfeljebb 30 percig vár rá (a reggeli feladat is fut), aztán maga futtatja le. Ha nincs mit
+pótolni, nem csinál semmit.
 """
 import csv
 import datetime as dt
@@ -84,8 +85,18 @@ def potlo():
     gep_naplo = HELY / "adatok" / "naplo" / f"{nap}_gep.json"
     gh_naplo = HELY / "adatok" / "naplo" / f"{nap}.json"
     if not gep_naplo.exists():
-        log("a mai gépes mérés még nem volt meg – most lefuttatom")
-        return main(pull=False)
+        # ha a gép reggel ki volt kapcsolva, bekapcsoláskor a reggeli és a pótló feladat egyszerre
+        # indul: megvárjuk, hogy a reggeli mérés elkészüljön (legfeljebb 30 percig)
+        log("a mai gépes mérés még nincs meg – várok rá (legfeljebb 30 perc)")
+        for _ in range(30):
+            time.sleep(60)
+            if gep_naplo.exists():
+                break
+        else:
+            log("30 perc alatt sem készült el – most lefuttatom")
+            return main(pull=True)
+        time.sleep(60)  # a reggeli feladat feltöltése
+        git_pull()
     gep = json.loads(gep_naplo.read_text(encoding="utf-8"))
     rendben = {s["id"] for s in gep["szallasok"] if s["eredmeny"] == "ok"}
     hibas = [s for s in gep["szallasok"] if s["eredmeny"] == "hiba"]
