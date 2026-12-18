@@ -169,8 +169,18 @@
    "id": "24",
    "szallas": "Forest Chill",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 17,
+   "szabad": 43,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.2,
+   "probak": 1,
+   "mert": "23:14",
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "id": "26",
@@ -367,5 +377,5 @@
    "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   }
  ],
- "utolso_resnweb": "2026-12-18T22:52:17+01:00"
+ "utolso_resnweb": "2026-12-18T23:14:17+01:00"
 }
