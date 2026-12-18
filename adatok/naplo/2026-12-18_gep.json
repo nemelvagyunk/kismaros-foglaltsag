@@ -186,8 +186,18 @@
    "id": "26",
    "szallas": "Vörösbegy Vendégház",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 19,
+   "szabad": 41,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "23:36",
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "id": "27",
@@ -377,5 +387,5 @@
    "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   }
  ],
- "utolso_resnweb": "2026-12-18T23:14:17+01:00"
+ "utolso_resnweb": "2026-12-18T23:36:17+01:00"
 }
