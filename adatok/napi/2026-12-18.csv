@@ -1,0 +1,601 @@
+meres_nap;szallas_id;szallas;ej;allapot;nyers
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-19;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-20;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-21;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-22;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-23;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-24;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-25;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-26;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-27;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-28;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-29;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-30;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2026-12-31;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-01;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-02;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-03;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-04;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-05;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-06;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-07;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-08;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-09;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-10;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-11;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-12;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-13;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-14;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-15;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-16;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-17;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-18;foglalt;available=False minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-19;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-20;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-21;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-22;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-23;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-24;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-25;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-26;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-27;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-28;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-29;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-30;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-01-31;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-01;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-02;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-03;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-04;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-05;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-06;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-07;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-08;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-09;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-10;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-11;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-12;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-13;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-14;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-15;szabad;available=True minStay=1 arrivals=True
+2026-12-18;4;BOHÉM Kabin & Wellness;2027-02-16;szabad;available=True minStay=1 arrivals=True
+2026-12-18;7;Tölgy kabin;2026-12-19;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-20;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-21;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-22;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-23;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-24;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-25;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-26;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-27;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-28;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-29;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-30;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2026-12-31;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-01;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-02;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-03;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-04;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-05;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-06;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-07;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-08;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-09;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-10;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-11;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-12;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-13;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-14;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-15;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-16;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-17;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-18;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-19;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-20;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-21;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-22;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-23;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-24;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-25;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-26;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-27;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-28;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-29;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-30;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-01-31;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-01;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-02;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-03;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-04;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-05;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-06;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-07;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-08;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-09;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-10;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-11;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-12;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-13;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-14;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-15;szabad;alapértelmezett
+2026-12-18;7;Tölgy kabin;2027-02-16;szabad;alapértelmezett
+2026-12-18;8;BörzsönyPagony;2026-12-19;foglalt;3:?
+2026-12-18;8;BörzsönyPagony;2026-12-20;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2026-12-21;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2026-12-22;szabad;4:?
+2026-12-18;8;BörzsönyPagony;2026-12-23;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2026-12-24;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2026-12-25;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2026-12-26;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2026-12-27;foglalt;3:?
+2026-12-18;8;BörzsönyPagony;2026-12-28;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2026-12-29;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2026-12-30;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2026-12-31;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2027-01-01;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2027-01-02;szabad;4:?
+2026-12-18;8;BörzsönyPagony;2027-01-03;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-04;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-05;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-06;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-07;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-08;foglalt;3:?
+2026-12-18;8;BörzsönyPagony;2027-01-09;foglalt;2:Foglalt
+2026-12-18;8;BörzsönyPagony;2027-01-10;foglalt;5:Foglalás alatt
+2026-12-18;8;BörzsönyPagony;2027-01-11;foglalt;5:Foglalás alatt
+2026-12-18;8;BörzsönyPagony;2027-01-12;szabad;4:?
+2026-12-18;8;BörzsönyPagony;2027-01-13;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-14;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-15;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-16;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-17;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-18;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-19;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-20;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-21;foglalt;3:?
+2026-12-18;8;BörzsönyPagony;2027-01-22;foglalt;5:Foglalás alatt
+2026-12-18;8;BörzsönyPagony;2027-01-23;foglalt;5:Foglalás alatt
+2026-12-18;8;BörzsönyPagony;2027-01-24;szabad;4:?
+2026-12-18;8;BörzsönyPagony;2027-01-25;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-26;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-27;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-28;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-29;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-30;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-01-31;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-01;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-02;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-03;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-04;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-05;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-06;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-07;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-08;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-09;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-10;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-11;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-12;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-13;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-14;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-15;szabad;1:Elérhető
+2026-12-18;8;BörzsönyPagony;2027-02-16;szabad;1:Elérhető
+2026-12-18;15;Medvetalp Vendégház;2026-12-19;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-20;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-21;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-22;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-23;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-24;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-25;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-26;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-27;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-28;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-29;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-30;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2026-12-31;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-01;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-02;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-03;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-04;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-05;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-06;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-07;szabad;4:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-08;foglalt;3:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-09;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-10;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-11;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-12;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-13;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-14;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-15;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-16;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-17;szabad;4:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-18;foglalt;3:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-19;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-20;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-21;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-22;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-23;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-24;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-25;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-26;szabad;4:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-27;ismeretlen;1:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-28;ismeretlen;1:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-29;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-30;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-01-31;szabad;4:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-01;ismeretlen;1:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-02;ismeretlen;1:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-03;ismeretlen;1:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-04;foglalt;3:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-05;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-06;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-07;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-08;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-09;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-10;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-11;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-12;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-13;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-14;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-15;ismeretlen;2:?
+2026-12-18;15;Medvetalp Vendégház;2027-02-16;szabad;4:?
+2026-12-18;21;Green House – why not;2026-12-19;foglalt;1/1 foglalás:1820282
+2026-12-18;21;Green House – why not;2026-12-20;foglalt;1/1 foglalás:1823693
+2026-12-18;21;Green House – why not;2026-12-21;foglalt;1/1 foglalás:1818056
+2026-12-18;21;Green House – why not;2026-12-22;foglalt;1/1 foglalás:1818056
+2026-12-18;21;Green House – why not;2026-12-23;szabad;
+2026-12-18;21;Green House – why not;2026-12-24;foglalt;1/1 foglalás:1842746
+2026-12-18;21;Green House – why not;2026-12-25;foglalt;1/1 foglalás:1842746
+2026-12-18;21;Green House – why not;2026-12-26;foglalt;1/1 foglalás:1831813
+2026-12-18;21;Green House – why not;2026-12-27;foglalt;1/1 foglalás:1831813
+2026-12-18;21;Green House – why not;2026-12-28;foglalt;1/1 foglalás:1790620
+2026-12-18;21;Green House – why not;2026-12-29;foglalt;1/1 foglalás:1790620
+2026-12-18;21;Green House – why not;2026-12-30;foglalt;1/1 foglalás:1845389
+2026-12-18;21;Green House – why not;2026-12-31;foglalt;1/1 foglalás:1785565
+2026-12-18;21;Green House – why not;2027-01-01;foglalt;1/1 foglalás:1785565
+2026-12-18;21;Green House – why not;2027-01-02;foglalt;1/1 foglalás:1830950
+2026-12-18;21;Green House – why not;2027-01-03;foglalt;1/1 foglalás:1830950
+2026-12-18;21;Green House – why not;2027-01-04;szabad;
+2026-12-18;21;Green House – why not;2027-01-05;foglalt;1/1 foglalás:1840045
+2026-12-18;21;Green House – why not;2027-01-06;foglalt;1/1 foglalás:1840045
+2026-12-18;21;Green House – why not;2027-01-07;szabad;
+2026-12-18;21;Green House – why not;2027-01-08;foglalt;1/1 foglalás:1801727
+2026-12-18;21;Green House – why not;2027-01-09;foglalt;1/1 foglalás:1801727
+2026-12-18;21;Green House – why not;2027-01-10;foglalt;1/1 foglalás:1825232
+2026-12-18;21;Green House – why not;2027-01-11;foglalt;1/1 foglalás:1825232
+2026-12-18;21;Green House – why not;2027-01-12;foglalt;1/1 foglalás:1844551
+2026-12-18;21;Green House – why not;2027-01-13;foglalt;1/1 foglalás:1844551
+2026-12-18;21;Green House – why not;2027-01-14;foglalt;1/1 foglalás:1844551
+2026-12-18;21;Green House – why not;2027-01-15;foglalt;1/1 foglalás:1813353
+2026-12-18;21;Green House – why not;2027-01-16;foglalt;1/1 foglalás:1813353
+2026-12-18;21;Green House – why not;2027-01-17;szabad;
+2026-12-18;21;Green House – why not;2027-01-18;szabad;
+2026-12-18;21;Green House – why not;2027-01-19;szabad;
+2026-12-18;21;Green House – why not;2027-01-20;szabad;
+2026-12-18;21;Green House – why not;2027-01-21;foglalt;1/1 foglalás:1821768
+2026-12-18;21;Green House – why not;2027-01-22;foglalt;1/1 foglalás:1821768
+2026-12-18;21;Green House – why not;2027-01-23;foglalt;1/1 foglalás:1821768
+2026-12-18;21;Green House – why not;2027-01-24;szabad;
+2026-12-18;21;Green House – why not;2027-01-25;szabad;
+2026-12-18;21;Green House – why not;2027-01-26;szabad;
+2026-12-18;21;Green House – why not;2027-01-27;szabad;
+2026-12-18;21;Green House – why not;2027-01-28;szabad;
+2026-12-18;21;Green House – why not;2027-01-29;foglalt;1/1 foglalás:1821002
+2026-12-18;21;Green House – why not;2027-01-30;foglalt;1/1 foglalás:1821002
+2026-12-18;21;Green House – why not;2027-01-31;foglalt;1/1 foglalás:1821002
+2026-12-18;21;Green House – why not;2027-02-01;szabad;
+2026-12-18;21;Green House – why not;2027-02-02;szabad;
+2026-12-18;21;Green House – why not;2027-02-03;szabad;
+2026-12-18;21;Green House – why not;2027-02-04;szabad;
+2026-12-18;21;Green House – why not;2027-02-05;foglalt;1/1 foglalás:1830225
+2026-12-18;21;Green House – why not;2027-02-06;foglalt;1/1 foglalás:1830225
+2026-12-18;21;Green House – why not;2027-02-07;foglalt;1/1 foglalás:1836768
+2026-12-18;21;Green House – why not;2027-02-08;foglalt;1/1 foglalás:1836768
+2026-12-18;21;Green House – why not;2027-02-09;szabad;
+2026-12-18;21;Green House – why not;2027-02-10;szabad;
+2026-12-18;21;Green House – why not;2027-02-11;szabad;
+2026-12-18;21;Green House – why not;2027-02-12;foglalt;1/1 foglalás:1829849
+2026-12-18;21;Green House – why not;2027-02-13;foglalt;1/1 foglalás:1829849
+2026-12-18;21;Green House – why not;2027-02-14;foglalt;1/1 foglalás:1848691
+2026-12-18;21;Green House – why not;2027-02-15;foglalt;1/1 foglalás:1848691
+2026-12-18;21;Green House – why not;2027-02-16;szabad;
+2026-12-18;23;Vadlesen Vendégház;2026-12-19;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-20;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-21;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-22;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2026-12-23;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-24;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-25;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-26;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2026-12-27;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-28;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-29;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2026-12-30;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2026-12-31;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-01;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-02;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-03;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-04;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-05;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-06;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-07;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-08;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-09;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-10;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-11;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-12;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-13;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-14;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-01-15;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-16;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-17;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-18;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-01-19;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-01-20;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-01-21;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-22;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-23;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-24;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-25;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-26;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-27;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-01-28;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-01-29;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-30;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-01-31;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-02-01;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-02-02;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-02-03;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-02-04;szabad;
+2026-12-18;23;Vadlesen Vendégház;2027-02-05;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-06;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-07;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-02-08;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-09;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-10;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-02-11;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-12;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-13;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-14;szabad;távozás napja
+2026-12-18;23;Vadlesen Vendégház;2027-02-15;foglalt;lista
+2026-12-18;23;Vadlesen Vendégház;2027-02-16;foglalt;lista
+2026-12-18;25;Oaklounge Apartman;2026-12-19;foglalt;1/1 foglalás:1824718
+2026-12-18;25;Oaklounge Apartman;2026-12-20;foglalt;1/1 foglalás:1824718
+2026-12-18;25;Oaklounge Apartman;2026-12-21;foglalt;1/1 foglalás:1824718
+2026-12-18;25;Oaklounge Apartman;2026-12-22;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-23;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-24;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-25;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-26;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-27;foglalt;1/1 foglalás:1824706
+2026-12-18;25;Oaklounge Apartman;2026-12-28;foglalt;1/1 foglalás:1817361
+2026-12-18;25;Oaklounge Apartman;2026-12-29;foglalt;1/1 foglalás:1817361
+2026-12-18;25;Oaklounge Apartman;2026-12-30;foglalt;1/1 foglalás:1817361
+2026-12-18;25;Oaklounge Apartman;2026-12-31;foglalt;1/1 foglalás:1666872
+2026-12-18;25;Oaklounge Apartman;2027-01-01;foglalt;1/1 foglalás:1666872
+2026-12-18;25;Oaklounge Apartman;2027-01-02;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-03;foglalt;1/1 foglalás:1850405
+2026-12-18;25;Oaklounge Apartman;2027-01-04;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-05;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-06;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-07;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-08;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-09;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-10;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-11;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-12;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-13;foglalt;1/1 foglalás:1848234
+2026-12-18;25;Oaklounge Apartman;2027-01-14;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-15;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-16;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-17;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-18;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-19;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-20;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-21;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-22;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-23;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-24;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-25;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-26;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-27;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-28;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-29;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-30;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-01-31;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-01;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-02;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-03;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-04;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-05;foglalt;1/1 foglalás:1846238
+2026-12-18;25;Oaklounge Apartman;2027-02-06;foglalt;1/1 foglalás:1846238
+2026-12-18;25;Oaklounge Apartman;2027-02-07;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-08;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-09;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-10;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-11;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-12;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-13;foglalt;1/1 foglalás:1836745
+2026-12-18;25;Oaklounge Apartman;2027-02-14;foglalt;1/1 foglalás:1836745
+2026-12-18;25;Oaklounge Apartman;2027-02-15;szabad;
+2026-12-18;25;Oaklounge Apartman;2027-02-16;szabad;
+2026-12-18;32;Pinewood Cabin;2026-12-19;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-20;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-21;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-22;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-23;szabad;4:?
+2026-12-18;32;Pinewood Cabin;2026-12-24;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2026-12-25;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2026-12-26;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2026-12-27;foglalt;3:?
+2026-12-18;32;Pinewood Cabin;2026-12-28;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-29;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-30;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2026-12-31;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2027-01-01;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2027-01-02;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2027-01-03;szabad;4:?
+2026-12-18;32;Pinewood Cabin;2027-01-04;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-05;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-06;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-07;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-08;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-09;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-10;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-11;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-12;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-13;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-14;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-15;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-16;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-17;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-18;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-19;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-20;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-21;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-22;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-23;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-24;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-25;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-26;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-27;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-28;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-29;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-30;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-01-31;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-01;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-02;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-03;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-04;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-05;foglalt;3:?
+2026-12-18;32;Pinewood Cabin;2027-02-06;foglalt;2:Foglalt
+2026-12-18;32;Pinewood Cabin;2027-02-07;szabad;4:?
+2026-12-18;32;Pinewood Cabin;2027-02-08;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-09;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-10;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-11;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-12;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-13;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-14;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-15;szabad;1:Elérhető
+2026-12-18;32;Pinewood Cabin;2027-02-16;szabad;1:Elérhető
+2026-12-18;38;myIKIGAI;2026-12-19;foglalt;1/1 foglalás:1834311
+2026-12-18;38;myIKIGAI;2026-12-20;foglalt;1/1 foglalás:1844997
+2026-12-18;38;myIKIGAI;2026-12-21;szabad;
+2026-12-18;38;myIKIGAI;2026-12-22;szabad;
+2026-12-18;38;myIKIGAI;2026-12-23;szabad;
+2026-12-18;38;myIKIGAI;2026-12-24;foglalt;1/1 foglalás:1845676
+2026-12-18;38;myIKIGAI;2026-12-25;foglalt;1/1 foglalás:1838345
+2026-12-18;38;myIKIGAI;2026-12-26;foglalt;1/1 foglalás:1838345
+2026-12-18;38;myIKIGAI;2026-12-27;foglalt;1/1 foglalás:1798392
+2026-12-18;38;myIKIGAI;2026-12-28;foglalt;1/1 foglalás:1798392
+2026-12-18;38;myIKIGAI;2026-12-29;foglalt;1/1 foglalás:1823194
+2026-12-18;38;myIKIGAI;2026-12-30;foglalt;1/1 foglalás:1769030
+2026-12-18;38;myIKIGAI;2026-12-31;foglalt;1/1 foglalás:1769030
+2026-12-18;38;myIKIGAI;2027-01-01;foglalt;1/1 foglalás:1848615
+2026-12-18;38;myIKIGAI;2027-01-02;foglalt;1/1 foglalás:1848615
+2026-12-18;38;myIKIGAI;2027-01-03;foglalt;1/1 foglalás:1843758
+2026-12-18;38;myIKIGAI;2027-01-04;szabad;
+2026-12-18;38;myIKIGAI;2027-01-05;szabad;
+2026-12-18;38;myIKIGAI;2027-01-06;szabad;
+2026-12-18;38;myIKIGAI;2027-01-07;szabad;
+2026-12-18;38;myIKIGAI;2027-01-08;foglalt;1/1 foglalás:1825606
+2026-12-18;38;myIKIGAI;2027-01-09;foglalt;1/1 foglalás:1825606
+2026-12-18;38;myIKIGAI;2027-01-10;szabad;
+2026-12-18;38;myIKIGAI;2027-01-11;szabad;
+2026-12-18;38;myIKIGAI;2027-01-12;szabad;
+2026-12-18;38;myIKIGAI;2027-01-13;szabad;
+2026-12-18;38;myIKIGAI;2027-01-14;szabad;
+2026-12-18;38;myIKIGAI;2027-01-15;foglalt;1/1 foglalás:1836731
+2026-12-18;38;myIKIGAI;2027-01-16;foglalt;1/1 foglalás:1836731
+2026-12-18;38;myIKIGAI;2027-01-17;szabad;
+2026-12-18;38;myIKIGAI;2027-01-18;szabad;
+2026-12-18;38;myIKIGAI;2027-01-19;szabad;
+2026-12-18;38;myIKIGAI;2027-01-20;szabad;
+2026-12-18;38;myIKIGAI;2027-01-21;szabad;
+2026-12-18;38;myIKIGAI;2027-01-22;foglalt;1/1 foglalás:1845702
+2026-12-18;38;myIKIGAI;2027-01-23;foglalt;1/1 foglalás:1845702
+2026-12-18;38;myIKIGAI;2027-01-24;szabad;
+2026-12-18;38;myIKIGAI;2027-01-25;szabad;
+2026-12-18;38;myIKIGAI;2027-01-26;szabad;
+2026-12-18;38;myIKIGAI;2027-01-27;szabad;
+2026-12-18;38;myIKIGAI;2027-01-28;szabad;
+2026-12-18;38;myIKIGAI;2027-01-29;foglalt;1/1 foglalás:1849158
+2026-12-18;38;myIKIGAI;2027-01-30;foglalt;1/1 foglalás:1849158
+2026-12-18;38;myIKIGAI;2027-01-31;szabad;
+2026-12-18;38;myIKIGAI;2027-02-01;szabad;
+2026-12-18;38;myIKIGAI;2027-02-02;szabad;
+2026-12-18;38;myIKIGAI;2027-02-03;szabad;
+2026-12-18;38;myIKIGAI;2027-02-04;szabad;
+2026-12-18;38;myIKIGAI;2027-02-05;szabad;
+2026-12-18;38;myIKIGAI;2027-02-06;szabad;
+2026-12-18;38;myIKIGAI;2027-02-07;szabad;
+2026-12-18;38;myIKIGAI;2027-02-08;szabad;
+2026-12-18;38;myIKIGAI;2027-02-09;szabad;
+2026-12-18;38;myIKIGAI;2027-02-10;szabad;
+2026-12-18;38;myIKIGAI;2027-02-11;szabad;
+2026-12-18;38;myIKIGAI;2027-02-12;foglalt;1/1 foglalás:1806600
+2026-12-18;38;myIKIGAI;2027-02-13;foglalt;1/1 foglalás:1806600
+2026-12-18;38;myIKIGAI;2027-02-14;szabad;
+2026-12-18;38;myIKIGAI;2027-02-15;szabad;
+2026-12-18;38;myIKIGAI;2027-02-16;szabad;
+2026-12-18;42;Édenliget Vendégház;2026-12-19;szabad;
+2026-12-18;42;Édenliget Vendégház;2026-12-20;szabad;
+2026-12-18;42;Édenliget Vendégház;2026-12-21;foglalt;1/1 foglalás:1839695
+2026-12-18;42;Édenliget Vendégház;2026-12-22;foglalt;1/1 foglalás:1839695
+2026-12-18;42;Édenliget Vendégház;2026-12-23;foglalt;1/1 foglalás:1839695
+2026-12-18;42;Édenliget Vendégház;2026-12-24;foglalt;1/1 foglalás:1839695
+2026-12-18;42;Édenliget Vendégház;2026-12-25;szabad;
+2026-12-18;42;Édenliget Vendégház;2026-12-26;foglalt;1/1 foglalás:1839553
+2026-12-18;42;Édenliget Vendégház;2026-12-27;foglalt;1/1 foglalás:1842011
+2026-12-18;42;Édenliget Vendégház;2026-12-28;foglalt;1/1 foglalás:1842011
+2026-12-18;42;Édenliget Vendégház;2026-12-29;foglalt;1/1 foglalás:1842011
+2026-12-18;42;Édenliget Vendégház;2026-12-30;foglalt;1/1 foglalás:1828578
+2026-12-18;42;Édenliget Vendégház;2026-12-31;foglalt;1/1 foglalás:1828578
+2026-12-18;42;Édenliget Vendégház;2027-01-01;foglalt;1/1 foglalás:1828578
+2026-12-18;42;Édenliget Vendégház;2027-01-02;foglalt;1/1 foglalás:1828578
+2026-12-18;42;Édenliget Vendégház;2027-01-03;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-04;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-05;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-06;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-07;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-08;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-09;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-10;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-11;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-12;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-13;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-14;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-15;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-16;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-17;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-18;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-19;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-20;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-21;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-22;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-23;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-24;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-25;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-26;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-27;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-28;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-29;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-30;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-01-31;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-01;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-02;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-03;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-04;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-05;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-06;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-07;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-08;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-09;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-10;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-11;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-12;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-13;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-14;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-15;szabad;
+2026-12-18;42;Édenliget Vendégház;2027-02-16;szabad;

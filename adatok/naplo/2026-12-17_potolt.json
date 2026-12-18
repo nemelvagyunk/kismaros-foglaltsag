@@ -1,0 +1,93 @@
+{
+ "meres_nap": "2026-12-17",
+ "elso_ej": "2026-12-18",
+ "napok": 60,
+ "potolt": true,
+ "megjegyzes": "NEM mért adat: a szállás mérése ezen a napon hibás volt vagy elmaradt. Az éjek a legutóbbi sikeres mérésből, az ablakon túliak a következő sikeres mérésből (ha van), különben ismeretlen. Lásd potlas.py.",
+ "szallasok": [
+  {
+   "id": "6",
+   "szallas": "3SIDE Dunakanyar",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "foglalt": 16,
+   "szabad": 43,
+   "ismeretlen": 1
+  },
+  {
+   "id": "9",
+   "szallas": "LombTerasz",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "foglalt": 38,
+   "szabad": 21,
+   "ismeretlen": 1
+  },
+  {
+   "id": "19",
+   "szallas": "Moodhouse 2623",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "szabad": 46,
+   "foglalt": 13,
+   "ismeretlen": 1
+  },
+  {
+   "id": "24",
+   "szallas": "Forest Chill",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "szabad": 42,
+   "foglalt": 17,
+   "ismeretlen": 1
+  },
+  {
+   "id": "26",
+   "szallas": "Vörösbegy Vendégház",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "szabad": 40,
+   "foglalt": 19,
+   "ismeretlen": 1
+  },
+  {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "szabad": 43,
+   "foglalt": 16,
+   "ismeretlen": 1
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-16",
+   "forras_utana": null,
+   "napok": 60,
+   "foglalt": 36,
+   "szabad": 23,
+   "ismeretlen": 1
+  }
+ ]
+}
