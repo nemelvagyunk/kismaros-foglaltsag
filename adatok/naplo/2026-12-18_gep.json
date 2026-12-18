@@ -152,8 +152,18 @@
    "id": "19",
    "szallas": "Moodhouse 2623",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 9,
+   "foglalt": 13,
+   "szabad": 47,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "22:52",
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   },
   {
    "id": "24",
@@ -356,5 +366,6 @@
    "eredmeny": "hiba",
    "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
   }
- ]
+ ],
+ "utolso_resnweb": "2026-12-18T22:52:17+01:00"
 }
