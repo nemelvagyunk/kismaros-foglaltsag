@@ -53,10 +53,22 @@ oszlop `potolt:<forrás nap>|…`, a naplóban `"potolt": true`. Ezek NEM mért 
 Udvarias tempó: ugyanarra a szerverre legalább 2 mp telik el két kérés között, HTTP 429-nél
 („túl sok kérés”) a mérés kivárja, amennyit a szerver kér (legfeljebb 2 percet), és újrapróbálja.
 A RESnWEB szűrője 2026-12-14 óta sebességkorlátot is alkalmaz (a hajnali sorozat végén lévő házak
-HTTP 403-at kaptak, órákkal később ugyanaz átment), ezért ott lassabban mérünk: egy házon belül
-5 mp a kérések között, két ház között 75 mp szünet. A gép `--ujraprobal 5`-tel fut: ami így is
-403-at vagy 429-et kap, azt 5 perc múlva még egyszer megpróbálja (a naplóban `"ujraprobalva": true`).
-A gépes mérés így kb. 12–25 percig tart; a Feladatütemező időkorlátja 1 óra.
+HTTP 403-at kaptak, órákkal később ugyanaz átment), 12-17 óta pedig 75 mp-es szünettel is csak
+az első ház megy át, a többi üres (ellenőrző) választ kap: egy IP-címről pár perc alatt csak néhány
+böngésző nélküli kérést enged, egy ház 4 kérés. Ezt betartjuk (nem játsszuk ki): egy házon belül
+5 mp a kérések között, két ház között **6 perc** szünet. A gép `--ujraprobal 6`-tal fut: ami
+átmeneti hibát kap (403/429, üres válasz, időtúllépés), azt 6 perc múlva még egyszer megpróbálja
+(a naplóban `"ujraprobalva": true`). A reggeli gépes mérés így kb. 45 perc (05:40 körül végez);
+a Feladatütemező időkorlátja 2 óra.
+
+### Pótló kör a gépről (2026-12-18 óta)
+
+`pc_meres.py --potlo`, a Feladatütemező 06:30-kor és 10:00-kor indítja („Kismaros potlo meres”,
+alvásból ébresztve). Ami aznap a GitHubon vagy a gépen hibás maradt, azt a gépről leméri (a GitHub
+gépeit a tárhelyek szűrői időnként kitiltják: 12-18-án 13 oldal nem engedte be a GitHubot, otthonról
+mind rendben volt). Az eredmény a mai `_gep` fájlokba kerül, a naplóban `"kesobb_merve": "ÓÓ:PP"`,
+a GitHub helyett mért szállásnál `"github_helyett": true`. Ami este sincs meg, azt másnap a
+`potlas.py` pótolja.
 
 ## Felépítés
 

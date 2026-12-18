@@ -21,6 +21,11 @@ a futtat.py --ujraprobal kapcsolója pár perc múlva még egyszer megpróbálja
 2026-12-17 óta a szűrő a sorozat közben 403 helyett üres (nem JSON) választ is ad a naptárkérésre;
 ezt is „később újrapróbálandó” hibának jelezzük, és amit a hajnali mérés így sem kap meg, azt a
 gép 06:30-as és 10:00-s pótló köre (pc_meres.py --potlo) méri le.
+12-17 és 12-18 között 75 mp-es szünettel is mindig csak az első szállás ment át, a többi (5 perc
+múlva is) üres választ kapott; másfél óra szünet után ismét rendben volt. A szűrő tehát egy
+IP-címről csak néhány (böngészőtoken nélküli) kérést enged pár perc alatt – egy szállás 4 kérés.
+Ezt betartjuk: két szállás között 6 perc szünet, így 5 percen belül sosem megy több kérés, mint
+egy szállásé. (A 8 szállás így kb. 45 perc.) A szűrőt nem játsszuk ki (nem utánzunk böngészőt).
 """
 import datetime as dt
 import re
@@ -33,7 +38,7 @@ SID = re.compile(r"location\.hash\s*=\s*'([A-Z0-9]{20,})'")
 HID = re.compile(r"images\.resnweb\.net/(\d+)/")
 
 KERES_TEMPO_MP = 5.0       # két kérés között ugyanazon a szálláson belül
-SZALLAS_SZUNET_MP = 75.0   # két szállás lekérése között
+SZALLAS_SZUNET_MP = 360.0  # két szállás lekérése között (6 perc, lásd fent)
 _utolso_vege = 0.0
 
 
