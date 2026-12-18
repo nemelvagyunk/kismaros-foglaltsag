@@ -85,8 +85,17 @@
    "id": "9",
    "szallas": "LombTerasz",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 39,
+   "szabad": 21,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "kesobb_merve": "21:35"
   },
   {
    "id": "16",
@@ -178,8 +187,17 @@
    "id": "28",
    "szallas": "MÁK Kismaros",
    "motor": "resnweb",
-   "eredmeny": "hiba",
-   "hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 16,
+   "szabad": 44,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 374.3,
+   "elso_hiba": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "kesobb_merve": "21:35"
   },
   {
    "id": "29",
