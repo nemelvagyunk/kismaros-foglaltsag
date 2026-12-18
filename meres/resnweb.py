@@ -19,13 +19,11 @@ telik el két kérés között, két szállás között pedig legalább SZALLAS_
 (Egy szállás = 1 oldal + havonta 1 naptárkérés, 60 napra 3–4 kérés.) Ami így is 403-at kap, azt
 a futtat.py --ujraprobal kapcsolója pár perc múlva még egyszer megpróbálja.
 2026-12-17 óta a szűrő a sorozat közben 403 helyett üres (nem JSON) választ is ad a naptárkérésre;
-ezt is „később újrapróbálandó” hibának jelezzük, és amit a hajnali mérés így sem kap meg, azt a
-gép 06:30-as és 10:00-s pótló köre (pc_meres.py --potlo) méri le.
-12-17 és 12-18 között 75 mp-es szünettel is mindig csak az első szállás ment át, a többi (5 perc
-múlva is) üres választ kapott; másfél óra szünet után ismét rendben volt. A szűrő tehát egy
-IP-címről csak néhány (böngészőtoken nélküli) kérést enged pár perc alatt – egy szállás 4 kérés.
-Ezt betartjuk: két szállás között 6 perc szünet, így 5 percen belül sosem megy több kérés, mint
-egy szállásé. (A 8 szállás így kb. 45 perc.) A szűrőt nem játsszuk ki (nem utánzunk böngészőt).
+ezt „később újrapróbálandó” hibának jelezzük. 6 perces szünettel is csak minden második-harmadik
+ház ment át, egy magányos lekérés hosszabb csend után viszont mindig. Ezért 2026-12-18 óta (Attila
+döntése) a gép a RESnWEB-házakat egyenként méri, legalább 20 percenként egyet, 05:00 és 11:00
+között félóránkénti körökben, a hibásakat délután és este is újrapróbálva (pc_meres.py). A szűrőt
+nem játsszuk ki (nem utánzunk böngészőt), csak ritkán kérdezünk.
 """
 import datetime as dt
 import re
