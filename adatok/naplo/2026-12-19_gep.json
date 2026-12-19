@@ -100,6 +100,22 @@
    "mert": "15:00"
   },
   {
+   "id": "26",
+   "szallas": "Vörösbegy Vendégház",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 18,
+   "szabad": 42,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "17:00"
+  },
+  {
    "id": "27",
    "szallas": "Lombkabin",
    "motor": "cozystay",
@@ -132,5 +148,5 @@
    "mert": "04:55"
   }
  ],
- "utolso_resnweb": "2026-12-19T15:00:19+01:00"
+ "utolso_resnweb": "2026-12-19T17:00:18+01:00"
 }
