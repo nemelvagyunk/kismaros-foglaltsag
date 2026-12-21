@@ -132,14 +132,30 @@
    "mert": "04:55"
   },
   {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 13,
+   "foglalt": 16,
+   "szabad": 44,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "08:00"
+  },
+  {
    "id": "31",
    "szallas": "Csertölgy Villa & Home",
    "motor": "mphb",
    "eredmeny": "hiba",
    "hiba": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
-   "probak": 5,
+   "probak": 6,
    "github_helyett": true,
-   "utolso_proba": "07:30"
+   "utolso_proba": "08:00"
   },
   {
    "id": "39",
@@ -158,5 +174,5 @@
    "mert": "04:55"
   }
  ],
- "utolso_resnweb": "2026-12-21T07:30:50+01:00"
+ "utolso_resnweb": "2026-12-21T08:00:50+01:00"
 }
