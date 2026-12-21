@@ -153,9 +153,9 @@
    "motor": "mphb",
    "eredmeny": "hiba",
    "hiba": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
-   "probak": 6,
+   "probak": 7,
    "github_helyett": true,
-   "utolso_proba": "08:00"
+   "utolso_proba": "08:30"
   },
   {
    "id": "39",
@@ -172,7 +172,23 @@
    "ido_s": 2.7,
    "probak": 1,
    "mert": "04:55"
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 36,
+   "szabad": 24,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "08:30"
   }
  ],
- "utolso_resnweb": "2026-12-21T08:00:50+01:00"
+ "utolso_resnweb": "2026-12-21T08:30:50+01:00"
 }
