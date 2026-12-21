@@ -1,0 +1,21 @@
+{
+ "meres_nap": "2026-12-20",
+ "elso_ej": "2026-12-21",
+ "napok": 60,
+ "potolt": true,
+ "megjegyzes": "NEM mért adat: a szállás mérése ezen a napon hibás volt vagy elmaradt. Az éjek a legutóbbi sikeres mérésből, az ablakon túliak a következő sikeres mérésből (ha van), különben ismeretlen. Lásd potlas.py.",
+ "szallasok": [
+  {
+   "id": "31",
+   "szallas": "Csertölgy Villa & Home",
+   "motor": "mphb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-19",
+   "forras_utana": null,
+   "napok": 60,
+   "foglalt": 45,
+   "szabad": 14,
+   "ismeretlen": 1
+  }
+ ]
+}
