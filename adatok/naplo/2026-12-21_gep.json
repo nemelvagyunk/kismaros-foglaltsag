@@ -151,11 +151,19 @@
    "id": "31",
    "szallas": "Csertölgy Villa & Home",
    "motor": "mphb",
-   "eredmeny": "hiba",
-   "hiba": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
-   "probak": 12,
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 46,
+   "szabad": 14,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 12.7,
+   "probak": 13,
    "github_helyett": true,
-   "utolso_proba": "11:00"
+   "mert": "13:00",
+   "elso_hiba": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
   },
   {
    "id": "39",
