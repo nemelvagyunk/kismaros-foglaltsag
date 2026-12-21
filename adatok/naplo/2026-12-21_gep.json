@@ -153,9 +153,9 @@
    "motor": "mphb",
    "eredmeny": "hiba",
    "hiba": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
-   "probak": 11,
+   "probak": 12,
    "github_helyett": true,
-   "utolso_proba": "10:30"
+   "utolso_proba": "11:00"
   },
   {
    "id": "39",
