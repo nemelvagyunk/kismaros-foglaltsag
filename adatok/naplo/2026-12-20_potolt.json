@@ -11,11 +11,10 @@
    "motor": "mphb",
    "eredmeny": "potolt",
    "forras_elotte": "2026-12-19",
-   "forras_utana": null,
+   "forras_utana": "2026-12-21",
    "napok": 60,
-   "foglalt": 45,
-   "szabad": 14,
-   "ismeretlen": 1
+   "foglalt": 46,
+   "szabad": 14
   }
  ]
 }
