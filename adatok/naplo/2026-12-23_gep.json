@@ -84,6 +84,22 @@
    "mert": "06:30"
   },
   {
+   "id": "24",
+   "szallas": "Forest Chill",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 15,
+   "szabad": 45,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "07:00"
+  },
+  {
    "id": "27",
    "szallas": "Lombkabin",
    "motor": "cozystay",
@@ -116,5 +132,5 @@
    "mert": "04:55"
   }
  ],
- "utolso_resnweb": "2026-12-23T06:30:19+01:00"
+ "utolso_resnweb": "2026-12-23T07:00:18+01:00"
 }
