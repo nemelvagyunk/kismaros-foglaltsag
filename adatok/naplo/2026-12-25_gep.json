@@ -68,6 +68,22 @@
    "mert": "06:00"
   },
   {
+   "id": "19",
+   "szallas": "Moodhouse 2623",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 10,
+   "foglalt": 15,
+   "szabad": 45,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "06:30"
+  },
+  {
    "id": "27",
    "szallas": "Lombkabin",
    "motor": "cozystay",
@@ -100,5 +116,5 @@
    "mert": "04:55"
   }
  ],
- "utolso_resnweb": "2026-12-25T06:00:19+01:00"
+ "utolso_resnweb": "2026-12-25T06:30:20+01:00"
 }
