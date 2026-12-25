@@ -1,0 +1,33 @@
+{
+ "meres_nap": "2026-12-24",
+ "elso_ej": "2026-12-25",
+ "napok": 60,
+ "potolt": true,
+ "megjegyzes": "NEM mért adat: a szállás mérése ezen a napon hibás volt vagy elmaradt. Az éjek a legutóbbi sikeres mérésből, az ablakon túliak a következő sikeres mérésből (ha van), különben ismeretlen. Lásd potlas.py.",
+ "szallasok": [
+  {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-23",
+   "forras_utana": null,
+   "napok": 60,
+   "foglalt": 15,
+   "szabad": 44,
+   "ismeretlen": 1
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "potolt",
+   "forras_elotte": "2026-12-23",
+   "forras_utana": null,
+   "napok": 60,
+   "szabad": 24,
+   "foglalt": 35,
+   "ismeretlen": 1
+  }
+ ]
+}
