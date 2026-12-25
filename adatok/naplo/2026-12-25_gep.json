@@ -36,6 +36,22 @@
    "mert": "04:55"
   },
   {
+   "id": "6",
+   "szallas": "3SIDE Dunakanyar",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 9,
+   "foglalt": 11,
+   "szabad": 49,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "05:30"
+  },
+  {
    "id": "27",
    "szallas": "Lombkabin",
    "motor": "cozystay",
@@ -68,5 +84,5 @@
    "mert": "04:55"
   }
  ],
- "utolso_resnweb": "2026-12-25T04:55:29+01:00"
+ "utolso_resnweb": "2026-12-25T05:30:19+01:00"
 }
