@@ -1,0 +1,72 @@
+{
+ "meres_nap": "2026-12-26",
+ "elso_ej": "2026-12-27",
+ "napok": 60,
+ "szallasok": [
+  {
+   "id": "1",
+   "szallas": "Bérc Kabin",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 53,
+   "szabad": 7,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "04:55"
+  },
+  {
+   "id": "5",
+   "szallas": "Aligvárlak Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 23,
+   "szabad": 37,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 2.3,
+   "probak": 1,
+   "mert": "04:55"
+  },
+  {
+   "id": "27",
+   "szallas": "Lombkabin",
+   "motor": "cozystay",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 11,
+   "foglalt": 42,
+   "szabad": 2,
+   "zarva": 16,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 1.8,
+   "probak": 1,
+   "mert": "04:55"
+  },
+  {
+   "id": "39",
+   "szallas": "Tölgyudvar Vendégház",
+   "motor": "wpbc",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 14,
+   "foglalt": 49,
+   "szabad": 11,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 4.0,
+   "probak": 1,
+   "mert": "04:55"
+  }
+ ],
+ "utolso_resnweb": "2026-12-26T04:55:30+01:00"
+}
