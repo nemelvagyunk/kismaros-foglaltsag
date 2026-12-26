@@ -217,6 +217,22 @@
    "mert": "04:55"
   },
   {
+   "id": "28",
+   "szallas": "MÁK Kismaros",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 8,
+   "foglalt": 13,
+   "szabad": 47,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "08:00"
+  },
+  {
    "id": "29",
    "szallas": "Rókavölgy",
    "motor": "wpbs",
@@ -369,5 +385,5 @@
    "mert": "05:30"
   }
  ],
- "utolso_resnweb": "2026-12-26T07:30:19+01:00"
+ "utolso_resnweb": "2026-12-26T08:00:19+01:00"
 }
