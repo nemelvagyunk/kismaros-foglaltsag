@@ -58,7 +58,7 @@ meres_nap;szallas_id;szallas;ej;allapot;nyers
 2026-12-31;28;MÁK Kismaros;2027-02-26;szabad;potolt:2026-12-30
 2026-12-31;28;MÁK Kismaros;2027-02-27;szabad;potolt:2026-12-30
 2026-12-31;28;MÁK Kismaros;2027-02-28;szabad;potolt:2026-12-30
-2026-12-31;28;MÁK Kismaros;2027-03-01;ismeretlen;potolt:-
+2026-12-31;28;MÁK Kismaros;2027-03-01;szabad;potolt:2027-01-01
 2026-12-31;41;Woodland Lodge;2027-01-01;foglalt;potolt:2026-12-30|closed
 2026-12-31;41;Woodland Lodge;2027-01-02;foglalt;potolt:2026-12-30|cta+closed
 2026-12-31;41;Woodland Lodge;2027-01-03;foglalt;potolt:2026-12-30|closed
@@ -118,4 +118,4 @@ meres_nap;szallas_id;szallas;ej;allapot;nyers
 2026-12-31;41;Woodland Lodge;2027-02-26;foglalt;potolt:2026-12-30|closed
 2026-12-31;41;Woodland Lodge;2027-02-27;foglalt;potolt:2026-12-30|closed
 2026-12-31;41;Woodland Lodge;2027-02-28;szabad;potolt:2026-12-30
-2026-12-31;41;Woodland Lodge;2027-03-01;ismeretlen;potolt:-
+2026-12-31;41;Woodland Lodge;2027-03-01;szabad;potolt:2027-01-01
