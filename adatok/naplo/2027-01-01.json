@@ -37,13 +37,15 @@
    "motor": "dopbsp",
    "eredmeny": "ok",
    "napok": 60,
-   "foglalt_14": 0,
-   "foglalt": 0,
-   "szabad": 60,
+   "foglalt_14": 13,
+   "foglalt": 44,
+   "szabad": 16,
    "zarva": 0,
    "reszben": 0,
    "ismeretlen": 0,
-   "ido_s": 0.6
+   "ido_s": 1.2,
+   "elso_hiba": "üres naptár: mind a 60 éj alapértelmezett (szabad) volt",
+   "kesobb_merve": "18:42"
   },
   {
    "id": "8",
