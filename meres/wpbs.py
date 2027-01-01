@@ -14,7 +14,8 @@ from .kozos import FOGLALT, ISMERETLEN, SZABAD, ZARVA, Munkamenet, honapok
 KONTENER = re.compile(r"<div[^>]*class=\"wpbs-container[^\"]*\"([^>]*)>")
 NAP = re.compile(r"<div class=\"wpbs-date ([^\"]*)\"([^>]*)>")
 # egy jel: ikon (…-icon-<id>), majd a neve, úgy, hogy közben nem kezdődik újabb ikon
-JELMAGYARAZAT = re.compile(r"wpbs-legend-item-icon-(\d+)\b[^>]*>(?:(?!wpbs-legend-item-icon-).)*?"
+# (az ikonon belüli …-icon-color osztály nem számít új ikonnak)
+JELMAGYARAZAT = re.compile(r"wpbs-legend-item-icon-(\d+)\b[^>]*>(?:(?!wpbs-legend-item-icon-\d).)*?"
                            r"wpbs-legend-item-name\b[^>]*>\s*([^<]*?)\s*<", re.S)
 # a jelmagyarázat doboza (a naptár napjain is vannak wpbs-legend-item-… osztályok, azokat kihagyjuk)
 JELMAGYARAZAT_DOBOZ = re.compile(r"class=\"wpbs-legend[\" ]")

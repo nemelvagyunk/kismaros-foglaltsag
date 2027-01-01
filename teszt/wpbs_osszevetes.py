@@ -31,6 +31,7 @@ for r in sorok:
     print("   régi:", dict(g)); print("   új:  ", dict(u))
     print("   eltérő éjek:", len(elter), collections.Counter((a, b) for _, a, b, _ in elter))
     print("   nyers jelek:", dict(collections.Counter(ny for _, _, ny in uj)))
+    print("   eltérő nyers jelölés (régi -> új):", dict(collections.Counter((a[2], b[2]) for a, b in zip(regi, uj) if a[2] != b[2])))
     oldal = TAR[("GET", r["url"])]
     print("   jelmagyarázat-doboz az oldalon:", bool(wpbs.JELMAGYARAZAT_DOBOZ.search(oldal)),
           "| 'legend-item-name' db:", oldal.count("legend-item-name"), "| 'wpbs-legend' db:", oldal.count("wpbs-legend"))
