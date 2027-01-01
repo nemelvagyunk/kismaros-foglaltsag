@@ -167,6 +167,12 @@ def dopbsp(url, kezdo, napok, naptar_id="1"):
                 napi[dt.date.fromisoformat(k)] = json.loads(v) if isinstance(v, str) else v
             except (ValueError, TypeError):
                 continue
+    # 2026-12-18, 24, 26 és 2027-01-01: a naptár adat nélkül jött vissza, és minden éj „szabad”
+    # (alapértelmezett) lett. A naptár rendes esetben minden napot felsorol, ezért ha az ablak
+    # fele sincs meg, az hiba: jelezzük, és a gép körei később újrapróbálják.
+    hianyzo = sum(1 for nap in _napok(kezdo, napok) if nap not in napi)
+    if hianyzo > napok // 2:
+        raise RuntimeError(f"a naptár nem adott adatot ({hianyzo}/{napok} nap hiányzik) – később újrapróbáljuk")
     eredmeny = []
     for nap in _napok(kezdo, napok):
         v = napi.get(nap)
