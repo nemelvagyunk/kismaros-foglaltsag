@@ -65,13 +65,14 @@
    "motor": "wpbs",
    "eredmeny": "ok",
    "napok": 60,
-   "foglalt_14": 0,
-   "foglalt": 4,
-   "szabad": 6,
+   "foglalt_14": 13,
+   "foglalt": 49,
+   "szabad": 11,
    "zarva": 0,
    "reszben": 0,
-   "ismeretlen": 50,
-   "ido_s": 8.2
+   "ismeretlen": 0,
+   "ido_s": 8.2,
+   "javitva": "2027-01-01: az ismeretlen éjek a nyers jelből (1 szabad, 2 foglalt)"
   },
   {
    "id": "16",

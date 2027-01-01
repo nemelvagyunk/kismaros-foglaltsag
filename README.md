@@ -73,6 +73,14 @@ A naplóban (`adatok/naplo/ÉÉÉÉ-HH-NN_gep.json`) szállásonként: `"mert": 
 mért szállásnál `"github_helyett": true`; a fájl tetején `"utolso_resnweb"`. Ami estig sincs meg, azt
 másnap a `potlas.py` pótolja. (12-15 és 12-18 között: egyben mért RESnWEB-sor 75 mp, majd 6 perc szünettel.)
 
+**Ráadás (2027-01-01 óta):** ha még hiányzik RESnWEB-ház, és a következő ütemezett kör messze van
+(11:00 után és délután 2 óra, 21:00 után pedig aznap nincs több), a kör félóránként még egy-egy házat
+mér, legfeljebb 95 percig, és legkésőbb 25 perccel a következő kör előtt (a naplóban és az
+`inditasok_pc.csv`-ben „ráadás”). A lekérések ritkasága nem változik (30 perc, mint délelőtt), csak a
+délutáni és esti szünetek is ki vannak használva. Előtte, ha a délelőtti körök kimaradtak (12-22, 28,
+29, 31), estére csak 6/8 ház lett meg, és a MÁK-ot és a Woodlandet pótolni kellett. Ráadással egy
+ilyen napon 17:30-ra megvan mind a 8, és ha a gép csak este 19 órakor indul, akkor is 22:30-ra.
+
 ## Felépítés
 
 - `szallasok.csv` – a mért szállások, foglalómotorjuk és paraméterük
@@ -82,7 +90,9 @@ másnap a `potlas.py` pótolja. (12-15 és 12-18 között: egyben mért RESnWEB-
   - `resnweb.py` – RESnWEB / nethotelbooking.net (get_events); ha az oldal AWS WAF ellenőrzést kér,
     Chromium böngészővel (Playwright) tölti be
   - `wpbc.py` – WP Booking Calendar (új: WPBC_AJX_CALENDAR_LOAD; régi: inline tömbök)
-  - `wpbs.py` – WP Booking System (wpbs_refresh_calendar, jelmagyarázat alapján)
+  - `wpbs.py` – WP Booking System (wpbs_refresh_calendar, jelmagyarázat alapján; ha egy jel neve
+    nem olvasható, mert az oldal elrejti a jelmagyarázatot, a bővítmény alapjelei számítanak:
+    1 = szabad, 2 = foglalt; a ki- és bejelentkezési jelek a naptár beállításaiból)
   - `appartman.py` – foglalas.appartman.hu (rooms + reservations)
   - `previo.py` – Previo (get-seasons)
   - `mphb.py` – MotoPress Hotel Booking (v6 REST, v5 ajax, v3/4 inline adat)
@@ -121,6 +131,13 @@ Kihagyva a mérésből (Attila döntései, 2026. 11. 26. és 12. 01.):
   utána Attila kérésére kikerültek a `szallasok.csv`-ből.
 
 A Mesebeli 2 háza két külön bejegyzés (16, 17).
+
+Medvetalp (WP Booking System): az oldal 2026-12-05 óta elrejti a jelmagyarázatot
+(`data-show_legend="0"`), ezért 12-05 és 2027-01-01 között a 60 éjből naponta kb. 50 `ismeretlen`
+lett (`nyers`: `1:?`, `2:?`). 12-01 és 12-04 között a jelmagyarázat még olvasható volt: 1 = Elérhető,
+2 = Foglalt. 2027-01-01 óta a mérés ezt használja, és a 12-05 – 01-01 közötti sorok `allapot`
+oszlopa a nyers jelből javítva lett (a `nyers` változatlan; a naplóban `"javitva"`). Ellenőrizve: a
+másik öt WP Booking System szállásnál a régi és az új olvasó ugyanazt adja.
 
 ## Adatsor
 
