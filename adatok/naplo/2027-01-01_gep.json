@@ -383,7 +383,23 @@
    "probak": 1,
    "github_helyett": true,
    "mert": "05:30"
+  },
+  {
+   "id": "41",
+   "szallas": "Woodland Lodge",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 12,
+   "foglalt": 40,
+   "szabad": 20,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "08:30"
   }
  ],
- "utolso_resnweb": "2027-01-01T08:00:19+01:00"
+ "utolso_resnweb": "2027-01-01T08:30:18+01:00"
 }
