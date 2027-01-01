@@ -25,6 +25,10 @@ Minden kör (python pc_meres.py, ugyanaz --potlo-val is):
     mért szállásnál "github_helyett": true
   → egy sor az adatok/inditasok_pc.csv-ben → commit + push (csak a saját 3 fájlját).
   Ha nincs mit mérni, nem csinál semmit.
+  Ráadás (2027-01-01 óta): ha még hiányzik RESnWEB-ház, és a következő ütemezett kör messze van
+  (11:00 után és délután 2 óra, este 21:00 után nincs több), a kör félóránként még egy-egy házat mér
+  (ugyanaz a kör újra, "ráadás" jelöléssel), legfeljebb 95 percig és legkésőbb 25 perccel a következő
+  kör előtt. Így ha a délelőtti körök kimaradnak (a gép nem fut), a délután/este még mind a 8 meglehet.
 
 Feladatütemező (alvásból ébresztve, ha a gép ki volt kapcsolva, bekapcsoláskor):
   - „Kismaros RESnWEB meres”: 04:55 (az első kör);
@@ -51,6 +55,36 @@ ZAR = pathlib.Path(tempfile.gettempdir()) / "kismaros_pc_meres.lock"
 ABLAK_NELKUL = 0x08000000 if os.name == "nt" else 0  # ne villanjon fel konzolablak
 RESNWEB_SZUNET_PERC = 20  # két RESnWEB-lekérés között legalább ennyi perc (a körök félóránként jönnek)
 TZ = ZoneInfo("Europe/Budapest")
+
+# A Feladatütemező körei (helyi idő). Ha a következő kör messze van (11:00 után 2 óra, este pedig
+# nincs több), a kör RAADAS_KOZ_PERC percenként még egy-egy hiányzó RESnWEB-házat mér ("ráadás"),
+# ugyanolyan ritkán, mint délelőtt a félórás körök. 2027-01-01 óta; előtte a délelőtt kimaradt
+# körök miatt estére gyakran csak 6/8 ház lett meg (12-22, 28, 29, 31: a MÁK és a Woodland pótolva).
+UTEMEZETT_KOROK = (["04:55"] + [f"{h:02d}:{p:02d}" for h in range(5, 11) for p in (0, 30)][1:]
+                   + ["11:00", "13:00", "15:00", "17:00", "19:00", "21:00"])
+RAADAS_KOZ_PERC = 30        # a ráadás-mérések között ennyi perc (a RESNWEB_SZUNET_PERC-nél több)
+RAADAS_KOVETKEZO_PERC = 25  # ráadás csak akkor, ha utána a következő ütemezett körig legalább ennyi perc van
+KOR_MAX_PERC = 95           # egy kör ráadásostul legfeljebb ennyi ideig tart (a Feladatütemező 2 óra után leállítja)
+
+
+def kovetkezo_raadas(kor_kezdete, utolso_rw, most):
+    """Mikor mérjen a kör még egy RESnWEB-házat (helyi idő), vagy None, ha nem mérhet többet.
+
+    kor_kezdete: mikor indult a kör; utolso_rw: az utolsó RESnWEB-lekérés ideje (vagy None); most: a mostani idő.
+    """
+    mikor = most if utolso_rw is None else max(most, utolso_rw + dt.timedelta(minutes=RAADAS_KOZ_PERC))
+    if mikor.date() != kor_kezdete.date() or mikor - kor_kezdete > dt.timedelta(minutes=KOR_MAX_PERC):
+        return None
+    # a kör kezdete utáni első ütemezett kör (ha aznap nincs több, a ráadás csak a kör időkorlátjáig tart)
+    kovetkezo = None
+    for hhmm in UTEMEZETT_KOROK:
+        k = kor_kezdete.replace(hour=int(hhmm[:2]), minute=int(hhmm[3:]), second=0, microsecond=0)
+        if k > kor_kezdete + dt.timedelta(minutes=1):
+            kovetkezo = k
+            break
+    if kovetkezo and mikor > kovetkezo - dt.timedelta(minutes=RAADAS_KOVETKEZO_PERC):
+        return None
+    return mikor
 
 
 def log(szoveg):
@@ -103,11 +137,12 @@ def olvas_json(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def kor():
+def kor(raadas=False):
+    """Egy kör. Visszaadja, hány RESnWEB-ház hiányzik még ma, és mikor volt az utolsó RESnWEB-lekérés."""
     most = dt.datetime.now(TZ)
     nap = most.date().isoformat()
     ido = most.strftime("%H:%M")
-    log(f"--- kör ({nap} {ido})")
+    log(f"--- {'ráadás' if raadas else 'kör'} ({nap} {ido})")
     git_pull()
     sorok = list(csv.DictReader(open(HELY / "szallasok.csv", encoding="utf-8"), delimiter=";"))
     sorrend = [r["id"] for r in sorok]
@@ -142,7 +177,8 @@ def kor():
         log("nincs mit mérni" + (f" (RESnWEB: még {len(hianyzo_rw)} hiányzik, "
                                   f"de az utolsó lekérés óta nem telt el {RESNWEB_SZUNET_PERC} perc)"
                                   if hianyzo_rw else ""))
-        return
+        return {"hianyzo_rw": len(hianyzo_rw),
+                "utolso_rw": dt.datetime.fromisoformat(utolso_rw) if utolso_rw else None}
     log("mérendő: " + ", ".join(adat[i]["nev"] for i in merendo))
 
     tmp = tempfile.mkdtemp(prefix="kismaros_kor_")
@@ -203,13 +239,17 @@ def kor():
     with open(inditasok, "a", encoding="utf-8", newline="") as f:
         if uj_fajl:
             f.write("nap;tipus;inditas_helyi;teendo\n")
-        f.write(f"{nap};pc-kor;{ido};mérve: {len(ok_most)} rendben"
+        f.write(f"{nap};pc-kor;{ido};{'ráadás, ' if raadas else ''}mérve: {len(ok_most)} rendben"
                 + (f" ({nev(ok_most)})" if ok_most else "")
                 + (f", {len(hiba_most)} hiba ({nev(hiba_most)})" if hiba_most else "")
                 + f"; RESnWEB ma eddig {rw_kesz}/{len(resnweb_ids)}\n")
     feltolt([f"adatok/napi/{nap}_gep.csv", f"adatok/naplo/{nap}_gep.json", "adatok/inditasok_pc.csv"],
-            f"Gépes kör {nap} {ido}: {len(ok_most)}/{len(merendo)} rendben (RESnWEB {rw_kesz}/{len(resnweb_ids)})",
+            f"Gépes {'ráadás' if raadas else 'kör'} {nap} {ido}: {len(ok_most)}/{len(merendo)} rendben "
+            f"(RESnWEB {rw_kesz}/{len(resnweb_ids)})",
             f"kör kész: {len(ok_most)} rendben, {len(hiba_most)} hiba, RESnWEB {rw_kesz}/{len(resnweb_ids)}, feltöltve")
+    utolso = gep.get("utolso_resnweb")
+    return {"hianyzo_rw": len(resnweb_ids) - rw_kesz,
+            "utolso_rw": dt.datetime.fromisoformat(utolso) if utolso else None}
 
 
 def main():
@@ -225,7 +265,24 @@ def main():
     try:
         os.write(fd, str(os.getpid()).encode())
         os.close(fd)
-        kor()
+        kezdet = dt.datetime.now(TZ)
+        allapot = kor()
+        # ráadás: ha még hiányzik RESnWEB-ház, és a következő ütemezett kör messze van, félóránként még egyet
+        while allapot and allapot["hianyzo_rw"]:
+            mikor = kovetkezo_raadas(kezdet, allapot["utolso_rw"], dt.datetime.now(TZ))
+            if not mikor:
+                break
+            log(f"ráadás: még {allapot['hianyzo_rw']} RESnWEB-ház hiányzik, {mikor:%H:%M}-kor még egyet mérek")
+            while dt.datetime.now(TZ) < mikor:
+                time.sleep(min(60, max(1, (mikor - dt.datetime.now(TZ)).total_seconds())))
+                try:
+                    os.utime(ZAR)  # a zár ne tűnjön beragadtnak
+                except OSError:
+                    pass
+            if dt.datetime.now(TZ) - mikor > dt.timedelta(minutes=10):
+                log("ráadás kihagyva: a várakozás túl sokáig tartott (alvó gép?)")
+                break
+            allapot = kor(raadas=True)
     finally:
         ebren_tart(False)
         try:
