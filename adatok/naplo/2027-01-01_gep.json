@@ -86,6 +86,22 @@
    "mert": "05:30"
   },
   {
+   "id": "9",
+   "szallas": "LombTerasz",
+   "motor": "resnweb",
+   "eredmeny": "ok",
+   "napok": 60,
+   "foglalt_14": 12,
+   "foglalt": 39,
+   "szabad": 21,
+   "zarva": 0,
+   "reszben": 0,
+   "ismeretlen": 0,
+   "ido_s": 15.3,
+   "probak": 1,
+   "mert": "06:00"
+  },
+  {
    "id": "16",
    "szallas": "Mesebeli Vendégház",
    "motor": "mesebeli",
@@ -305,5 +321,5 @@
    "mert": "05:30"
   }
  ],
- "utolso_resnweb": "2027-01-01T05:31:17+01:00"
+ "utolso_resnweb": "2027-01-01T06:00:18+01:00"
 }
