@@ -13,7 +13,23 @@ from .kozos import FOGLALT, ISMERETLEN, SZABAD, ZARVA, Munkamenet, honapok
 
 KONTENER = re.compile(r"<div[^>]*class=\"wpbs-container[^\"]*\"([^>]*)>")
 NAP = re.compile(r"<div class=\"wpbs-date ([^\"]*)\"([^>]*)>")
-JELMAGYARAZAT = re.compile(r"wpbs-legend-item-icon-(\d+)\"[^>]*>.*?wpbs-legend-item-name\"?>([^<]+)<", re.S)
+# egy jel: ikon (…-icon-<id>), majd a neve, úgy, hogy közben nem kezdődik újabb ikon
+JELMAGYARAZAT = re.compile(r"wpbs-legend-item-icon-(\d+)\b[^>]*>(?:(?!wpbs-legend-item-icon-).)*?"
+                           r"wpbs-legend-item-name\b[^>]*>\s*([^<]*?)\s*<", re.S)
+# a jelmagyarázat doboza (a naptár napjain is vannak wpbs-legend-item-… osztályok, azokat kihagyjuk)
+JELMAGYARAZAT_DOBOZ = re.compile(r"class=\"wpbs-legend[\" ]")
+
+# A WP Booking System alapértelmezett jelei (a bővítmény telepítéskor így hozza létre őket: 1 Elérhető,
+# 2 Foglalt, 3–4 ki- és bejelentkezés). Ha egy oldal jelmagyarázatából egy jel neve nem olvasható ki,
+# ezek számítanak. A Medvetalp oldalán 2026-12-05 óta nem olvasható a jelmagyarázat; 12-01 és 12-04
+# között még igen, és ott is 1 = Elérhető, 2 = Foglalt volt.
+ALAPJELEK = {"1": SZABAD, "2": FOGLALT}
+
+
+def _jelmagyarazat(html):
+    """A jelmagyarázat: {jel id: név} (csak a nem üres nevek)."""
+    m = JELMAGYARAZAT_DOBOZ.search(html)
+    return {k: v.strip() for k, v in JELMAGYARAZAT.findall(html[m.start():] if m else html) if v.strip()}
 
 
 def _ekezet_nelkul(s):
@@ -44,13 +60,7 @@ def mer(url, kezdo, napok):
             break
     if not attr:
         raise RuntimeError("nem található WP Booking System naptár az oldalon")
-    i = oldal.find("class=\"wpbs-legend\"")
-    jelek = {k: v.strip() for k, v in JELMAGYARAZAT.findall(oldal[i:] if i >= 0 else oldal)}
-    jelentes = {k: _jelentes(v) for k, v in jelek.items()}
-    if attr.get("changeover_start"):
-        jelentes[attr["changeover_start"]] = FOGLALT
-    if attr.get("changeover_end"):
-        jelentes[attr["changeover_end"]] = SZABAD
+    jelek = _jelmagyarazat(oldal)
     alap = re.match(r"(https?://[^/]+)", url).group(1).replace("http://", "https://")
     nyers = {}
     for y, m in honapok(kezdo, napok):
@@ -58,6 +68,9 @@ def mer(url, kezdo, napok):
         adat.update({"action": "wpbs_refresh_calendar", "current_month": str(m),
                      "current_year": str(y), "months_to_show": "1"})
         html = s.post(alap + "/wp-admin/admin-ajax.php", adat, referer=url)
+        # ha az oldalon nincs (olvasható) jelmagyarázat, a havi válaszban is keressük
+        for k, v in _jelmagyarazat(html).items():
+            jelek.setdefault(k, v)
         for cls, a in NAP.findall(html):
             if "wpbs-gap" in cls:
                 continue
@@ -67,6 +80,18 @@ def mer(url, kezdo, napok):
             except (KeyError, ValueError):
                 continue
             nyers[nap] = re.findall(r"wpbs-legend-item-(\d+)", cls)
+    jelentes = {k: _jelentes(v) for k, v in jelek.items()}
+    if attr.get("changeover_start"):
+        jelentes[attr["changeover_start"]] = FOGLALT
+    if attr.get("changeover_end"):
+        jelentes[attr["changeover_end"]] = SZABAD
+    hasznalt = {x for ids in nyers.values() for x in ids}
+    alapbol = [k for k in ALAPJELEK if k not in jelentes and k in hasznalt]
+    for k in alapbol:
+        jelentes[k] = ALAPJELEK[k]
+    if alapbol:
+        print(f"     wpbs: a(z) {', '.join(alapbol)} jel neve nem olvasható, a WP Booking System alapjelei "
+              f"számítanak ({', '.join(f'{k} = {ALAPJELEK[k]}' for k in alapbol)})", flush=True)
     eredmeny = []
     for i in range(napok):
         nap = kezdo + dt.timedelta(days=i)
